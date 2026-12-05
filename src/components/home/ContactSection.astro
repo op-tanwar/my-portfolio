@@ -252,10 +252,11 @@ const budgetRanges = [
                     return (
                       <button
                         type="button"
-                        class={`project-type-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                        aria-pressed={isSelected ? "true" : "false"}
+                        class={`project-type-pill px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-400"
-                            : "bg-white/[0.03] text-zinc-400 border border-white/[0.06] hover:text-white hover:border-white/[0.14]"
+                            ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                            : "bg-white/[0.03] text-zinc-400 border-white/[0.06] hover:text-white hover:border-white/[0.14]"
                         }`}
                         data-value={service}
                       >
@@ -291,7 +292,8 @@ const budgetRanges = [
                   budgetRanges.map((budget) => (
                     <button
                       type="button"
-                      class="budget-pill py-2 px-3 rounded-lg text-xs font-mono font-medium text-center bg-white/[0.03] text-zinc-400 border border-white/[0.06] hover:text-white hover:border-white/[0.14] transition-all"
+                      aria-pressed="false"
+                      class="budget-pill py-2 px-3 rounded-lg text-xs font-mono font-medium text-center border bg-white/[0.03] text-zinc-400 border-white/[0.06] hover:text-white hover:border-white/[0.14] transition-all cursor-pointer"
                       data-value={budget.value}
                     >
                       {budget.label}
@@ -391,27 +393,46 @@ const budgetRanges = [
       }
     });
 
-    // ── Project type pills ──
-    typePills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        typePills.forEach((p) => {
-          p.classList.remove("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-400");
-        });
-        pill.classList.add("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-400");
-        if (typeInput) typeInput.value = pill.dataset.value ?? "";
-      });
-    });
+    // ── Pill selection helpers ──
+    const SELECTED_PILL_CLASSES = [
+      "bg-emerald-500/10",
+      "border-emerald-500/30",
+      "text-emerald-400",
+    ];
+    const UNSELECTED_PILL_CLASSES = [
+      "bg-white/[0.03]",
+      "text-zinc-400",
+      "border-white/[0.06]",
+      "hover:text-white",
+      "hover:border-white/[0.14]",
+    ];
 
-    // ── Budget pills ──
-    budgetPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        budgetPills.forEach((p) => {
-          p.classList.remove("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-400");
+    function setPillSelected(pill: HTMLButtonElement, selected: boolean) {
+      if (selected) {
+        pill.classList.remove(...UNSELECTED_PILL_CLASSES);
+        pill.classList.add(...SELECTED_PILL_CLASSES);
+        pill.setAttribute("aria-pressed", "true");
+      } else {
+        pill.classList.remove(...SELECTED_PILL_CLASSES);
+        pill.classList.add(...UNSELECTED_PILL_CLASSES);
+        pill.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    function bindPillGroup(
+      pills: NodeListOf<HTMLButtonElement>,
+      input: HTMLInputElement | null,
+    ) {
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          pills.forEach((p) => setPillSelected(p, p === pill));
+          if (input) input.value = pill.dataset.value ?? "";
         });
-        pill.classList.add("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-400");
-        if (budgetInput) budgetInput.value = pill.dataset.value ?? "";
       });
-    });
+    }
+
+    bindPillGroup(typePills, typeInput);
+    bindPillGroup(budgetPills, budgetInput);
 
     // ── Char count ──
     msgArea?.addEventListener("input", () => {
