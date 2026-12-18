@@ -12,19 +12,16 @@ const hasHeadings = headings.length > 0;
 
 {hasHeadings && (
   <nav class="toc-nav text-xs" aria-label="Table of contents">
-    <div class="flex items-center gap-2 mb-4 pb-2 border-b border-white/[0.06]">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-      <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-300">
-        Table of Contents
-      </span>
+    <div class="pb-2.5 mb-3 border-b border-[#141414]/20 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#141414]">
+      Table of Contents
     </div>
 
-    <ul class="flex flex-col gap-1 max-h-[calc(100vh-22rem)] overflow-y-auto pr-2 scrollbar-thin">
+    <ul class="flex flex-col gap-0.5 max-h-[calc(100vh-22rem)] overflow-y-auto pr-2">
       {headings.map((heading) => (
         <li class:list={[heading.level === 3 ? "pl-3.5" : "pl-0"]}>
           <a
             href={`#${heading.id}`}
-            class="toc-link block py-1.5 px-2.5 rounded-lg text-xs leading-snug text-zinc-400 hover:text-white hover:bg-white/[0.04] transition-all no-underline border-l border-transparent"
+            class="toc-link block py-1.5 px-2.5 text-xs leading-snug text-[#4A4843] hover:text-[#141414] transition-colors no-underline border-l border-transparent"
             data-toc-link={heading.id}
           >
             {heading.text}
@@ -59,21 +56,19 @@ const hasHeadings = headings.length > 0;
           if (entry.isIntersecting) {
             links.forEach((l) => {
               l.classList.remove(
-                "text-emerald-400",
-                "bg-emerald-500/10",
-                "border-emerald-400",
+                "text-[#D9381E]",
+                "border-[#D9381E]",
                 "font-semibold"
               );
-              l.classList.add("text-zinc-400", "border-transparent");
+              l.classList.add("text-[#4A4843]", "border-transparent");
             });
 
             const match = headings.find((h) => h.el === entry.target);
             if (match) {
-              match.link.classList.remove("text-zinc-400", "border-transparent");
+              match.link.classList.remove("text-[#4A4843]", "border-transparent");
               match.link.classList.add(
-                "text-emerald-400",
-                "bg-emerald-500/10",
-                "border-emerald-400",
+                "text-[#D9381E]",
+                "border-[#D9381E]",
                 "font-semibold"
               );
             }

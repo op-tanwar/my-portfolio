@@ -1,11 +1,8 @@
 ---
-// Layout.astro - MODERN EXECUTIVE PORTFOLIO LAYOUT
-
 import "../styles/global.css";
 
 import Navbar from "../components/common/Navbar.astro";
 import Footer from "../components/common/Footer.astro";
-import CustomCursor from "../components/common/CustomCursor.astro";
 
 import { getSiteUrl, TWITTER_HANDLE } from "../lib/site";
 import {
@@ -92,7 +89,7 @@ const structuredData =
 ---
 
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -109,18 +106,18 @@ const structuredData =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Typography: Plus Jakarta Sans, Inter, JetBrains Mono, Urbanist (non-render-blocking) -->
+    <!-- Typography: Instrument Serif, Space Grotesk, Plus Jakarta Sans, JetBrains Mono (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -135,7 +132,7 @@ const structuredData =
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#F5F3EE" />
 
     {tags.length > 0 && <meta name="keywords" content={tags.join(", ")} />}
 
@@ -197,8 +194,13 @@ const structuredData =
     }
   </head>
 
-  <body class="bg-[#09090b] text-[#fafafa] selection:bg-emerald-500/20 selection:text-emerald-300">
-    <CustomCursor />
+  <body class="bg-[#F5F3EE] text-[#141414]">
+    <a
+      href="#site-main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#141414] focus:text-[#F5F3EE] focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider"
+    >
+      Skip to content
+    </a>
 
     <Navbar />
 
@@ -213,50 +215,30 @@ const structuredData =
 </html>
 
 <style is:global>
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  html,
-  body {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: clip;
-    background-color: #09090b;
-  }
-
   ::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: #F5F3EE;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 9999px;
+    background: rgba(20, 20, 20, 0.22);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.22);
+    background: #D9381E;
   }
 
   :focus-visible {
-    outline: 2px solid #10b981;
+    outline: 1px solid #D9381E;
     outline-offset: 2px;
   }
 
   main {
     position: relative;
     z-index: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 </style>

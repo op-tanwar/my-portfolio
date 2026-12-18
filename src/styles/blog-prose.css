@@ -1,39 +1,31 @@
 /* ==========================================================================
-   Editorial Prose Styles — Swiss / Linear High-Readability Typography
+   Swiss Editorial Monograph — Article Prose Styles
    ========================================================================== */
 
 .blog-prose {
   font-family: var(--font-sans);
-  color: #d4d4d8; /* zinc-300 */
-  font-size: 1rem;
-  line-height: 1.8;
-  max-width: 72ch;
-}
-
-@media (min-width: 640px) {
-  .blog-prose {
-    font-size: 1.0625rem; /* 17px */
-    line-height: 1.85;
-  }
+  color: #141414;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  max-width: 68ch;
 }
 
 .blog-prose > * + * {
-  margin-top: 1.5rem;
+  margin-top: 1.35rem;
 }
 
-/* Headings */
 .blog-prose h2 {
   font-family: var(--font-sans);
   font-size: 1.625rem;
-  font-weight: 800;
-  color: #ffffff;
+  font-weight: 700;
+  color: #141414;
   letter-spacing: -0.03em;
-  line-height: 1.25;
+  line-height: 1.2;
   margin-top: 3.5rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  scroll-margin-top: 7rem;
+  margin-bottom: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(20, 20, 20, 0.15);
+  scroll-margin-top: 6.5rem;
 }
 
 @media (min-width: 640px) {
@@ -46,92 +38,98 @@
   font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.025em;
-  line-height: 1.35;
-  margin-top: 2.75rem;
-  margin-bottom: 0.875rem;
-  scroll-margin-top: 7rem;
-}
-
-@media (min-width: 640px) {
-  .blog-prose h3 {
-    font-size: 1.375rem;
-  }
+  color: #141414;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 6.5rem;
 }
 
 .blog-prose h4 {
-  font-family: var(--font-sans);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #f4f4f5;
-  letter-spacing: -0.02em;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #141414;
   margin-top: 2rem;
   margin-bottom: 0.5rem;
 }
 
 .blog-prose p {
-  color: #a1a1aa; /* zinc-400 */
-  margin-top: 1.25rem;
-  margin-bottom: 1.25rem;
+  color: #4A4843;
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
 }
 
 .blog-prose strong {
-  color: #ffffff;
+  color: #141414;
   font-weight: 700;
 }
 
+.blog-prose em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1em;
+  color: #141414;
+}
+
 .blog-prose a {
-  color: #10b981; /* emerald-400 */
+  color: #141414;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(16, 185, 129, 0.35);
-  font-weight: 500;
-  transition: all 0.2s ease;
+  text-decoration-color: #D9381E;
+  text-decoration-thickness: 1.5px;
+  font-weight: 600;
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .blog-prose a:hover {
-  color: #34d399; /* emerald-300 */
-  text-decoration-color: rgba(52, 211, 153, 0.8);
+  color: #D9381E;
 }
 
 .blog-prose ul,
 .blog-prose ol {
-  padding-left: 1.5rem;
-  color: #a1a1aa;
+  padding-left: 1.35rem;
+  color: #4A4843;
   margin-top: 1.25rem;
   margin-bottom: 1.25rem;
 }
 
 .blog-prose li {
-  margin-top: 0.625rem;
+  margin-top: 0.55rem;
   padding-left: 0.25rem;
 }
 
 .blog-prose li::marker {
-  color: #10b981;
+  color: #D9381E;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
 }
 
 .blog-prose blockquote {
-  margin: 2rem 0;
+  margin: 2.25rem 0;
   padding: 1.25rem 1.5rem;
-  border-left: 3px solid #10b981;
-  background: rgba(16, 185, 129, 0.04);
-  border-radius: 0 1rem 1rem 0;
-  color: #e4e4e7;
-  font-style: normal;
+  border-left: 2px solid #D9381E;
+  background: #EDEAE2;
+  color: #141414;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-style: italic;
 }
 
 .blog-prose blockquote p {
-  color: #e4e4e7;
+  color: #141414;
   margin: 0;
 }
 
 .blog-prose hr {
   border: none;
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  margin: 3.5rem 0;
+  background: rgba(20, 20, 20, 0.15);
+  margin: 3rem 0;
 }
 
 /* Tables */
@@ -139,117 +137,117 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
-  margin: 2rem 0;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  background: #111114;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 2.25rem 0;
+  background: #F5F3EE;
+  border-top: 1px solid #141414;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.2);
 }
 
 .blog-prose th,
 .blog-prose td {
-  padding: 0.875rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.12);
   text-align: left;
+  vertical-align: top;
 }
 
 .blog-prose th {
-  background: rgba(255, 255, 255, 0.03);
-  color: #ffffff;
-  font-weight: 700;
+  background: #EDEAE2;
+  color: #141414;
+  font-weight: 600;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .blog-prose td {
-  color: #a1a1aa;
+  color: #4A4843;
 }
 
 /* Inline Code */
 .blog-prose code:not(pre code) {
   font-family: var(--font-mono);
-  color: #34d399; /* emerald-300 */
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0.15rem 0.4rem;
-  font-size: 0.85em;
-  border-radius: 0.375rem;
+  color: #141414;
+  background: #EDEAE2;
+  border: 1px solid rgba(20, 20, 20, 0.15);
+  padding: 0.1rem 0.35rem;
+  font-size: 0.84em;
+  border-radius: 2px;
 }
 
-/* Code Blocks */
+/* Code Blocks (Carbon Monograph Frame) */
 .blog-prose pre {
   position: relative;
-  margin: 2rem 0;
+  margin: 2.25rem 0;
   padding: 0;
   overflow: hidden;
-  background: #111114 !important;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+  background: #141414 !important;
+  border: 1px solid #141414;
+  border-radius: 0;
 }
 
 .blog-prose pre .code-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.625rem 1.25rem;
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.55rem 1.15rem;
+  background: #1E1D1B;
+  border-bottom: 1px solid rgba(245, 243, 238, 0.14);
 }
 
 .blog-prose pre .code-lang {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #71717a; /* zinc-500 */
+  color: #EDEAE2;
 }
 
 .blog-prose pre .code-copy {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 600;
-  color: #a1a1aa;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.375rem;
-  padding: 0.25rem 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #EDEAE2;
+  background: transparent;
+  border: 1px solid rgba(245, 243, 238, 0.25);
+  border-radius: 0;
+  padding: 0.2rem 0.55rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .blog-prose pre .code-copy:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
+  color: #141414;
+  background: #F5F3EE;
+  border-color: #F5F3EE;
 }
 
 .blog-prose pre .code-copy.copied {
-  color: #10b981;
-  border-color: rgba(16, 185, 129, 0.4);
-  background: rgba(16, 185, 129, 0.1);
+  color: #F5F3EE;
+  border-color: #D9381E;
+  background: #D9381E;
 }
 
 .blog-prose pre code {
   display: block;
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem 1.25rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   line-height: 1.7;
-  color: #e4e4e7;
+  color: #F5F3EE;
   background: transparent !important;
   border: none;
 }
 
-/* Images in Articles */
 .blog-prose img {
   max-width: 100%;
   height: auto;
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  border: 1px solid rgba(20, 20, 20, 0.15);
   margin: 2rem 0;
 }

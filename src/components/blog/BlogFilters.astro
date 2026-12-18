@@ -8,9 +8,8 @@ interface Props {
   activeTag?: string;
 }
 
-const { categories, tags, activeCategory, activeTag } = Astro.props;
+const { categories, activeCategory, activeTag } = Astro.props;
 
-// Top priority categories for high-intent visitors
 const priorityCategories = [
   "Astro",
   "Next.js",
@@ -21,23 +20,21 @@ const priorityCategories = [
   "SEO",
 ];
 
-// Combine unique categories, keeping priority ones first
 const sortedCategories = [
   ...priorityCategories.filter((c) => categories.some((cat) => cat.toLowerCase() === c.toLowerCase())),
   ...categories.filter((c) => !priorityCategories.some((p) => p.toLowerCase() === c.toLowerCase())),
 ];
 ---
 
-<div class="mb-10 sm:mb-12">
-  <!-- Categories Filter Row -->
-  <div class="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none" role="navigation" aria-label="Blog categories">
+<div class="mb-10">
+  <div class="flex items-center gap-2 overflow-x-auto pb-3 border-b border-[#141414]/15" role="navigation" aria-label="Blog categories">
     <a
       href="/blog"
       class:list={[
-        "px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-200 border",
+        "px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.06em] whitespace-nowrap transition-colors border rounded-none",
         !activeCategory && !activeTag
-          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 font-semibold shadow-[0_0_15px_rgba(16,185,129,0.15)]"
-          : "bg-[#111114]/80 border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/[0.16]",
+          ? "bg-[#141414] border-[#141414] text-[#F5F3EE] font-semibold"
+          : "bg-[#F5F3EE] border-[#141414]/20 text-[#4A4843] hover:text-[#141414] hover:border-[#141414]",
       ]}
     >
       All Articles
@@ -51,10 +48,10 @@ const sortedCategories = [
           <a
             href={`/blog/category/${catSlug}`}
             class:list={[
-              "px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-200 border",
+              "px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.06em] whitespace-nowrap transition-colors border rounded-none",
               isActive
-                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 font-semibold shadow-[0_0_15px_rgba(16,185,129,0.15)]"
-                : "bg-[#111114]/80 border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/[0.16]",
+                ? "bg-[#141414] border-[#141414] text-[#F5F3EE] font-semibold"
+                : "bg-[#F5F3EE] border-[#141414]/20 text-[#4A4843] hover:text-[#141414] hover:border-[#141414]",
             ]}
             aria-current={isActive ? "page" : undefined}
           >
@@ -65,14 +62,13 @@ const sortedCategories = [
     }
   </div>
 
-  <!-- Active Filter Indicator if Tag or Category selected -->
   {(activeCategory || activeTag) && (
-    <div class="flex items-center gap-2 mt-3 pt-3 border-t border-white/[0.06] text-xs font-mono text-zinc-400">
+    <div class="flex items-center gap-3 mt-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843]">
       <span>Filtered by:</span>
-      <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-medium">
+      <span class="px-2.5 py-1 bg-[#EDEAE2] border border-[#141414]/20 text-[#141414] font-semibold">
         {activeCategory ? `Category: ${activeCategory}` : `Tag: #${activeTag}`}
       </span>
-      <a href="/blog" class="text-zinc-400 hover:text-white ml-2 underline text-[11px]">
+      <a href="/blog" class="editorial-underline text-[#D9381E] font-semibold ml-1">
         Reset filter
       </a>
     </div>

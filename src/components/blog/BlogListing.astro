@@ -55,61 +55,47 @@ const {
 const pageItems = listingPosts;
 ---
 
-<div class="pt-32 pb-24 sm:pt-40 sm:pb-32 relative overflow-hidden">
-  <!-- Subtle ambient glow -->
-  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-emerald-500/10 via-blue-500/10 to-purple-500/0 rounded-full blur-[130px] pointer-events-none -z-10"></div>
-
+<section class="bg-[#F5F3EE] text-[#141414] pt-10 pb-16 sm:pt-16 sm:pb-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- ════════════ BREADCRUMB & HERO HEADER ════════════ -->
-    <div class="max-w-4xl mb-12 sm:mb-16">
-      <!-- Breadcrumb -->
-      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-mono text-zinc-400">
-        <a href="/" class="hover:text-white transition-colors">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
-        {activeCategory && (
-          <>
-            <span aria-hidden="true">/</span>
-            <span class="text-emerald-400 capitalize">{activeCategory}</span>
-          </>
-        )}
-        {activeTag && (
-          <>
-            <span aria-hidden="true">/</span>
-            <span class="text-emerald-400">#{activeTag}</span>
-          </>
-        )}
-      </nav>
+    <!-- BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="mb-8 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843]">
+      <a href="/" class="hover:text-[#141414] transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog" class="hover:text-[#141414] transition-colors">Blog</a>
+      {activeCategory && (
+        <>
+          <span aria-hidden="true">/</span>
+          <span class="text-[#D9381E] font-semibold capitalize">{activeCategory}</span>
+        </>
+      )}
+      {activeTag && (
+        <>
+          <span aria-hidden="true">/</span>
+          <span class="text-[#D9381E] font-semibold">#{activeTag}</span>
+        </>
+      )}
+    </nav>
 
-      <!-- Eyebrow status pill -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400 mb-5">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        <span>{headerLabel}</span>
+    <!-- COVER HEADER -->
+    <div class="pb-10 mb-10 border-b border-[#141414]/20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8">
+        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+          // {headerLabel}
+        </div>
+        <h1 class="text-[clamp(2.25rem,5vw,3.85rem)] font-bold text-[#141414] tracking-[-0.035em] leading-[0.98]">
+          {titleWhite}{" "}
+          <span class="editorial-serif">{titleGradient}</span>
+        </h1>
       </div>
-
-      <!-- H1 -->
-      <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-[-0.03em] leading-[1.1] mb-6">
-        <span>{titleWhite}</span>
-        <span class="block bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
-          {titleGradient}
-        </span>
-      </h1>
-
-      <!-- Subheadline -->
-      <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-        {subtitle}
-      </p>
-    </div>
-
-    <!-- ════════════ SEARCH & FILTER SECTION ════════════ -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
-      <div class="w-full lg:max-w-md">
+      <div class="lg:col-span-4 space-y-5">
+        <p class="text-sm sm:text-base text-[#4A4843] leading-relaxed">
+          {subtitle}
+        </p>
         {showSearch && <BlogSearch posts={allPosts} />}
       </div>
     </div>
 
-    <!-- Category Filter Pills -->
+    <!-- CATEGORY FILTER TABS -->
     <BlogFilters
       categories={categories}
       tags={tags}
@@ -117,29 +103,39 @@ const pageItems = listingPosts;
       activeTag={activeTag}
     />
 
-    <!-- ════════════ FEATURED LEAD POST (FULL-WIDTH BENTO SPLIT) ════════════ -->
+    <!-- FEATURED SPOTLIGHT -->
     {showFeatured && featuredPosts.length > 0 && currentPage === 1 && !activeCategory && !activeTag && (
       <FeaturedPostsGrid posts={featuredPosts} allPosts={allPosts} />
     )}
 
-    <!-- ════════════ ARTICLE BENTO GRID ════════════ -->
+    <!-- ARCHIVAL READING INDEX HEADER -->
     <h2 class="sr-only">Articles</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-blog-grid>
+    <div class="hidden md:grid grid-cols-12 gap-6 pb-3 border-b-2 border-[#141414] font-mono text-[10px] uppercase tracking-[0.06em] text-[#4A4843]">
+      <div class="col-span-2">Date</div>
+      <div class="col-span-2">Category</div>
+      <div class="col-span-6">Monograph / Summary</div>
+      <div class="col-span-2 text-right">Read Time</div>
+    </div>
+
+    <!-- ARCHIVAL ARTICLE ROWS -->
+    <div class="border-t md:border-t-0 border-[#141414]/20" data-blog-grid>
       {pageItems.map((post, i) => (
-        <BlogCard post={post} index={i} />
+        <BlogCard post={post} index={i} variant="row" />
       ))}
     </div>
 
     {pageItems.length === 0 && (
-      <div class="text-center py-24 rounded-2xl bg-[#111114]/60 border border-white/[0.08] my-8">
-        <p class="text-sm font-mono text-zinc-400 mb-3">No articles found in this category.</p>
-        <a href="/blog" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline">
+      <div class="text-center py-20 border-b border-[#141414]/15">
+        <p class="font-mono text-xs uppercase tracking-[0.06em] text-[#4A4843] mb-3">
+          No articles found in this category.
+        </p>
+        <a href="/blog" class="editorial-underline font-mono text-xs uppercase tracking-[0.06em] text-[#D9381E] font-semibold">
           View all engineering articles →
         </a>
       </div>
     )}
 
-    <!-- Pagination -->
+    <!-- PAGINATION -->
     <Pagination
       basePath={basePath}
       currentPage={currentPage}
@@ -150,41 +146,34 @@ const pageItems = listingPosts;
       nextPage={nextPage}
     />
 
-    <!-- ════════════ MID/BOTTOM CONVERSION BANNER ════════════ -->
-    <div class="mt-20 sm:mt-28 p-8 sm:p-12 rounded-3xl bg-[#111114]/90 border border-white/[0.08] relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-      <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-2xl relative z-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400 mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          Direct Engineering Consultation
+    <!-- CONSULTATION FOOTER BANNER -->
+    <div class="mt-20 p-8 sm:p-10 bg-[#EDEAE2] border-t-2 border-[#141414] border-b border-[#141414]/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div class="max-w-2xl">
+        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+          // DIRECT ENGINEERING CONSULTATION
         </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.03em] mb-3">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#141414] tracking-[-0.03em] mb-2">
           Need a senior engineer to implement this on your site?
         </h2>
-        <p class="text-sm text-zinc-400 leading-relaxed">
-          I help European and US founders ship sub-second marketing sites, scalable React/Next.js web apps, and custom multi-vendor marketplaces. Available for weekly sprints or fixed milestones.
+        <p class="text-sm text-[#4A4843] leading-relaxed">
+          I help US, UK, and European founders ship sub-second marketing sites, scalable React/Next.js apps, and custom multi-vendor marketplaces.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-4 relative z-10">
+      <div class="flex flex-wrap items-center gap-4 shrink-0">
         <a
           href="/#contact"
-          class="px-6 py-3.5 rounded-xl font-semibold text-sm text-zinc-950 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+          class="px-6 py-3.5 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors"
         >
-          <span>Book a Discovery Call</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
+          Book a Discovery Call →
         </a>
         <a
           href="/#services"
-          class="px-6 py-3.5 rounded-xl font-medium text-sm text-zinc-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.18] transition-all"
+          class="px-6 py-3.5 border border-[#141414]/30 text-[#141414] hover:border-[#141414] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors"
         >
           Explore Services
         </a>
       </div>
     </div>
-
   </div>
-</div>
+</section>

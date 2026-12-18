@@ -87,7 +87,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   { name: post.data.title, url: canonical },
 ]);
 
-// Determine contextual call to action matching topic -> connects every post to both a hiring page & a case study
 const catLower = (post.data.category || "").toLowerCase();
 const tagsStr = (post.data.tags || []).join(" ").toLowerCase();
 const titleLower = post.data.title.toLowerCase();
@@ -198,238 +197,197 @@ if (catLower.includes("cms") || tagsStr.includes("sanity") || titleLower.include
 >
   <ReadingProgress />
 
-  <div id="main-content" class="relative z-10 pt-32 pb-24 sm:pt-40 sm:pb-32">
-    <!-- Ambient Glow Behind Hero -->
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-emerald-500/10 via-blue-500/10 to-purple-500/0 rounded-full blur-[140px] pointer-events-none -z-10"></div>
-
+  <div id="main-content" class="bg-[#F5F3EE] text-[#141414] pt-10 pb-16 sm:pt-16 sm:pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- ════════════ 1. BREADCRUMBS & ARTICLE HEADER ════════════ -->
-      <header class="max-w-4xl mx-auto mb-12 sm:mb-16">
+      <!-- ════════════ 1. ARTICLE COVER HEADER ════════════ -->
+      <header class="max-w-4xl mx-auto pb-10 mb-12 border-b border-[#141414]/20">
         <!-- Breadcrumbs -->
-        <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-400">
-          <a href="/" class="hover:text-white transition-colors">Home</a>
+        <nav aria-label="Breadcrumb" class="mb-8 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843]">
+          <a href="/" class="hover:text-[#141414] transition-colors">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+          <a href="/blog" class="hover:text-[#141414] transition-colors">Blog</a>
           <span aria-hidden="true">/</span>
-          <a href={`/blog/category/${slugify(post.data.category)}`} class="hover:text-white transition-colors capitalize">
+          <a href={`/blog/category/${slugify(post.data.category)}`} class="text-[#D9381E] font-semibold capitalize">
             {post.data.category}
           </a>
         </nav>
 
-        <!-- Category & Reading Metadata Pill -->
-        <div class="flex flex-wrap items-center gap-3 mb-6">
+        <!-- Meta Row -->
+        <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] mb-5 tabular-nums">
           <a
             href={`/blog/category/${slugify(post.data.category)}`}
-            class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 no-underline hover:bg-emerald-500/20 transition-colors"
+            class="px-2.5 py-1 bg-[#EDEAE2] border border-[#141414]/20 text-[#141414] hover:border-[#D9381E] no-underline transition-colors font-semibold"
           >
             {post.data.category}
           </a>
-          <span class="text-xs font-mono text-zinc-400">{readTime}</span>
-          <span class="text-zinc-500" aria-hidden="true">·</span>
-          <time datetime={post.data.publishDate.toISOString()} class="text-xs font-mono text-zinc-400">
+          <span>{readTime}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={post.data.publishDate.toISOString()}>
             {formatDate(post.data.publishDate)}
           </time>
           {post.data.updatedDate && (
             <>
-              <span class="text-zinc-500" aria-hidden="true">·</span>
-              <span class="text-xs font-mono text-zinc-400">
-                Updated {formatDate(post.data.updatedDate)}
-              </span>
+              <span aria-hidden="true">·</span>
+              <span>Updated {formatDate(post.data.updatedDate)}</span>
             </>
           )}
         </div>
 
         <!-- Article H1 -->
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-[-0.03em] leading-[1.12] mb-6">
+        <h1 class="text-[clamp(2rem,4.5vw,3.35rem)] font-bold text-[#141414] tracking-[-0.035em] leading-[1.02] mb-6">
           {post.data.title}
         </h1>
 
-        <!-- Executive TL;DR Box -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-[#111114]/90 border border-white/[0.08] relative overflow-hidden mb-8">
-          <div class="flex items-center gap-2 mb-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
-            <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>Executive Takeaway</span>
+        <!-- Executive Takeaway -->
+        <div class="border-l-2 border-[#D9381E] bg-[#EDEAE2] p-5 sm:p-6 mb-8">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#D9381E] mb-1.5">
+            // EXECUTIVE SUMMARY
           </div>
-          <p class="text-sm text-zinc-300 leading-relaxed font-sans">
+          <p class="text-sm sm:text-base text-[#141414] leading-relaxed">
             {post.data.description}
           </p>
         </div>
 
         <!-- Author Byline -->
-        <div class="flex items-center justify-between flex-wrap gap-4 pt-4 border-t border-white/[0.06] text-xs">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-bold text-emerald-400 text-xs">
-              OP
-            </div>
-            <div>
-              <div class="font-bold text-white">{AUTHOR_NAME}</div>
-              <div class="text-zinc-400 text-[11px]">Senior Frontend & Full-Stack Engineer · Top Rated Upwork</div>
-            </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#141414]/15 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843]">
+          <div>
+            <span class="text-[#141414] font-semibold">{AUTHOR_NAME}</span> · Top Rated Upwork Engineer
           </div>
-
-          <div class="flex items-center gap-2 text-zinc-400 font-mono text-[11px]">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span>Indore, India (Full UK/EU/US Overlap)</span>
+          <div>
+            Full US / UK / EU Working Overlap
           </div>
         </div>
 
-        <!-- Optional Hero Cover Image -->
+        <!-- Archival Figure Mat Cover Image -->
         {
           post.data.image && (
-            <div class="mt-8 rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl">
-              <Image
-                src={post.data.image}
-                alt={post.data.imageAlt || post.data.title}
-                width={1200}
-                height={630}
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                class="w-full h-auto max-h-[480px] object-cover"
-              />
-            </div>
+            <figure class="mt-8 border border-[#141414]/12 bg-[#EDEAE2] p-2 sm:p-3">
+              <div class="overflow-hidden aspect-[1200/630] bg-[#F5F3EE]">
+                <Image
+                  src={post.data.image}
+                  alt={post.data.imageAlt || post.data.title}
+                  width={1200}
+                  height={630}
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.015]"
+                />
+              </div>
+              <figcaption class="pt-2.5 px-1 font-mono text-[10px] uppercase tracking-[0.06em] text-[#4A4843]">
+                FIG. 01 — {post.data.imageAlt || post.data.title}
+              </figcaption>
+            </figure>
           )
         }
       </header>
 
-      <!-- ════════════ 2. TWO-COLUMN LAYOUT: EDITORIAL PROSE + STICKY SIDEBAR ════════════ -->
+      <!-- ════════════ 2. EDITORIAL READING COLUMN + STICKY SIDEBAR ════════════ -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start max-w-6xl mx-auto">
-        
-        <!-- Left / Main Column: Editorial Prose (8 cols) -->
+        <!-- Left / Main Reading Column (8 cols, max-w-[68ch] prose) -->
         <article class="lg:col-span-8 min-w-0" data-article-content>
           <div class="blog-prose" id="post-content">
             <Content />
           </div>
 
-          <!-- Dynamic Contextual CTA Banner -->
-          <div class="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#111114] to-zinc-950 border border-white/[0.08] shadow-2xl relative overflow-hidden">
-            <div class="absolute -right-16 -bottom-16 w-60 h-60 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
-
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400 mb-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              Implementation & Consulting
+          <!-- Contextual Hiring & Case Study CTA -->
+          <div class="mt-14 p-6 sm:p-8 bg-[#EDEAE2] border-t-2 border-[#141414] border-b border-[#141414]/20">
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+              // IMPLEMENTATION &amp; CONSULTING
             </div>
 
-            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-[#141414] tracking-tight mb-2">
               {contextualService.title}
             </h2>
 
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
+            <p class="text-sm text-[#4A4843] leading-relaxed mb-6">
               {contextualService.desc}
             </p>
 
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-wrap items-center gap-5">
               <a
                 href={contextualService.ctaHref}
-                class="px-5 py-2.5 rounded-xl font-semibold text-xs text-zinc-950 bg-white hover:bg-zinc-200 transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.15)]"
+                class="px-5 py-3 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors no-underline"
               >
-                <span>{contextualService.ctaText}</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
+                {contextualService.ctaText} →
               </a>
 
               <a
                 href={contextualService.caseStudyHref}
-                class="text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+                class="editorial-underline font-mono text-xs uppercase tracking-[0.06em] text-[#141414] font-semibold no-underline"
               >
                 {contextualService.caseStudyTitle} →
               </a>
             </div>
           </div>
 
-          <!-- Author Credibility Card -->
-          <div class="mt-10 p-6 sm:p-8 rounded-2xl bg-[#111114]/90 border border-white/[0.08] flex flex-col sm:flex-row items-start gap-6">
-            <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-extrabold text-emerald-400 text-xl flex-shrink-0">
-              OP
+          <!-- Author Monograph Note -->
+          <div class="mt-10 py-6 border-t border-b border-[#141414]/15">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-[#141414]">Written by {AUTHOR_NAME}</h3>
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] font-semibold">
+                Top Rated on Upwork (100% JSS)
+              </span>
             </div>
 
-            <div class="flex-1">
-              <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
-                <h3 class="text-base font-bold text-white">Written by {AUTHOR_NAME}</h3>
-                <span class="text-xs font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
-                  Top Rated on Upwork (100% JSS)
-                </span>
-              </div>
+            <p class="text-sm text-[#4A4843] leading-relaxed mb-4">
+              Senior Full-Stack &amp; Frontend Engineer with 3+ years delivering production Astro, Next.js, and custom eCommerce systems for founders across the UK, Switzerland, Germany, and the US.
+            </p>
 
-              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
-                Senior Frontend & Full-Stack Engineer with 3+ years delivering production Astro, Next.js, and custom e-commerce systems for founders across the UK, Switzerland, Germany, and the US. MCA graduate, focused on sub-second Core Web Vitals, clean architecture, and async delivery.
-              </p>
-
-              <div class="flex items-center gap-4 text-xs font-mono text-zinc-400">
-                <a href="https://www.upwork.com/freelancers/~013f75d3791e17fa5d" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">
-                  Upwork Profile ↗
-                </a>
-                <span>·</span>
-                <a href="https://github.com/optanwar" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-                  GitHub ↗
-                </a>
-                <span>·</span>
-                <a href="https://www.linkedin.com/in/optanwar/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-                  LinkedIn ↗
-                </a>
-              </div>
+            <div class="flex flex-wrap items-center gap-5 font-mono text-xs uppercase tracking-[0.06em]">
+              <a href="https://www.upwork.com/freelancers/~013f75d3791e17fa5d" target="_blank" rel="noopener noreferrer" class="editorial-underline text-[#141414] no-underline">
+                Upwork Profile ↗
+              </a>
+              <a href="https://github.com/optanwar" target="_blank" rel="noopener noreferrer" class="editorial-underline text-[#4A4843] hover:text-[#141414] no-underline">
+                GitHub ↗
+              </a>
+              <a href="https://www.linkedin.com/in/optanwar/" target="_blank" rel="noopener noreferrer" class="editorial-underline text-[#4A4843] hover:text-[#141414] no-underline">
+                LinkedIn ↗
+              </a>
             </div>
           </div>
 
-          <!-- Post Navigation (Prev / Next) -->
           <PostNavigation prev={prev} next={next} />
 
-          <!-- Related Posts -->
           <RelatedPosts posts={relatedPosts} allPosts={allPosts} />
         </article>
 
-        <!-- Right / Sticky Sidebar (4 cols) -->
-        <aside class="hidden lg:block lg:col-span-4 sticky top-28 space-y-6" aria-label="Article navigation and consultation">
-          
-          <!-- Table of Contents Card -->
+        <!-- Right Sticky Sidebar (4 cols) -->
+        <aside class="hidden lg:block lg:col-span-4 sticky top-24 space-y-8" aria-label="Article navigation and consultation">
           {headings.length > 0 && (
-            <div class="p-5 rounded-2xl bg-[#111114]/90 border border-white/[0.08] shadow-xl">
+            <div class="p-5 bg-[#EDEAE2] border-t-2 border-[#141414]">
               <TableOfContents headings={headings} />
             </div>
           )}
 
-          <!-- Work With Me Sticky Card -->
-          <div class="p-6 rounded-2xl bg-[#111114]/90 border border-white/[0.08] shadow-xl relative overflow-hidden group">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span class="text-xs font-mono font-medium text-emerald-400">Available for Sprints</span>
+          <div class="p-6 bg-[#EDEAE2] border-t-2 border-[#141414]">
+            <div class="flex items-center gap-2 mb-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[#D9381E]" aria-hidden="true"></span>
+              <span>Available for Sprints</span>
             </div>
 
-            <p class="text-base font-bold text-white mb-2 leading-snug">
+            <p class="text-base font-bold text-[#141414] mb-2 leading-snug">
               Building with Astro, Next.js, or launching a marketplace?
             </p>
 
-            <p class="text-xs text-zinc-400 leading-relaxed mb-5">
-              Direct principal engineer. 40 hrs/week dedicated availability with full UK, European (CET/GMT), and US East Coast (EST) working overlap.
+            <p class="text-xs text-[#4A4843] leading-relaxed mb-5">
+              Direct principal engineer. 40 hrs/week dedicated availability with full UK, European (CET/GMT), and US East Coast (EST) overlap.
             </p>
 
             <a
               href="/#contact"
-              class="w-full py-2.5 px-4 rounded-xl font-semibold text-xs text-zinc-950 bg-white hover:bg-zinc-200 transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.15)] no-underline"
+              class="w-full py-3 px-4 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors flex items-center justify-center gap-2 no-underline"
             >
-              <span>Book a Discovery Call</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <span>Book a Discovery Call →</span>
             </a>
 
-            <div class="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-zinc-400">
-              <span>&lt;0.8s LCP Guarantee</span>
+            <div class="pt-4 mt-4 border-t border-[#141414]/15 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.06em] text-[#4A4843]">
+              <span>&lt;0.8s LCP Target</span>
               <span>NDA Ready</span>
             </div>
           </div>
-
         </aside>
-
       </div>
-
     </div>
   </div>
 </Layout>
@@ -463,7 +421,7 @@ if (catLower.includes("cms") || tagsStr.includes("sanity") || titleLower.include
         const text = code?.textContent || pre.textContent || "";
         try {
           await navigator.clipboard.writeText(text);
-          copyBtn.textContent = "Copied!";
+          copyBtn.textContent = "Copied";
           copyBtn.classList.add("copied");
           setTimeout(() => {
             copyBtn.textContent = "Copy";

@@ -11,21 +11,26 @@ const { posts } = Astro.props;
 ---
 
 {posts.length > 0 && (
-  <div class="related-posts mt-20 pt-16 border-t border-white/[0.08]">
-    <div class="flex items-center gap-2 mb-3">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-      <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">
-        Related Architecture Guides
-      </span>
+  <div class="related-posts mt-16 pt-12 border-t-2 border-[#141414]">
+    <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+      // RELATED MONOGRAPHS
     </div>
 
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.03em] mb-8">
+    <h2 class="text-2xl sm:text-3xl font-bold text-[#141414] tracking-[-0.03em] mb-8">
       Continue reading
     </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-[#141414]/20">
       {posts.map((post, i) => (
-        <BlogCard post={post} index={i} observe={false} />
+        <div
+          class:list={[
+            "border-b border-[#141414]/15",
+            i < posts.length - 1 ? "md:pr-6 md:border-r md:border-[#141414]/15" : "",
+            i > 0 ? "md:pl-6" : "",
+          ]}
+        >
+          <BlogCard post={post} index={i} observe={false} variant="column" />
+        </div>
       ))}
     </div>
   </div>

@@ -1,90 +1,81 @@
 ---
 import { formatDate, getPostReadingTime, type BlogPost } from "../../lib/blog";
-import { Image } from "astro:assets";
 
 interface Props {
   post: BlogPost;
   index: number;
   accent?: string;
   observe?: boolean;
+  variant?: "row" | "column";
 }
 
-const { post, index, accent = "#10B981", observe = true } = Astro.props;
+const { post, variant = "row" } = Astro.props;
 const readTime = getPostReadingTime(post);
 ---
 
-<a
-  href={`/blog/${post.id}`}
-  class="group relative flex flex-col justify-between p-6 rounded-2xl bg-[#111114]/90 border border-white/[0.08] hover:border-white/[0.18] transition-all duration-300 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] no-underline overflow-hidden"
-  data-blog-card={observe ? "" : undefined}
-  aria-label={`Read article: ${post.data.title}`}
->
-  <div>
-    <!-- Optional Post Thumbnail -->
-    {
-      post.data.image && (
-        <div class="relative -mx-2 -mt-2 mb-5 rounded-xl overflow-hidden aspect-[16/9] bg-zinc-950/60 border border-white/[0.06]">
-          <Image
-            src={post.data.image}
-            alt={post.data.imageAlt || post.data.title}
-            width={640}
-            height={360}
-            loading="lazy"
-            decoding="async"
-            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#111114] via-transparent to-transparent opacity-60"
-            aria-hidden="true"
-          />
-        </div>
-      )
-    }
+{variant === "row" ? (
+  <a
+    href={`/blog/${post.id}`}
+    class="group py-6 sm:py-7 border-b border-[#141414]/15 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[#EDEAE2]/70 px-2 sm:px-3 -mx-2 sm:-mx-3 transition-colors duration-200 no-underline"
+    aria-label={`Read article: ${post.data.title}`}
+  >
+    <!-- DATE -->
+    <time
+      datetime={post.data.publishDate.toISOString()}
+      class="md:col-span-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] tabular-nums"
+    >
+      {formatDate(post.data.publishDate)}
+    </time>
 
-    <!-- Meta row: Category + Reading Time -->
-    <div class="flex items-center justify-between gap-2 mb-3.5">
-      <span class="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-        {post.data.category}
-      </span>
-      <span class="text-xs font-mono text-zinc-400">
-        {readTime}
-      </span>
+    <!-- CATEGORY -->
+    <div class="md:col-span-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] font-semibold">
+      {post.data.category}
     </div>
 
-    <!-- Title -->
-    <h3 class="text-lg font-bold text-white tracking-tight leading-snug mb-2.5 group-hover:text-emerald-300 transition-colors">
-      {post.data.title}
-    </h3>
+    <!-- TITLE & SUMMARY -->
+    <div class="md:col-span-6">
+      <h3 class="text-lg sm:text-xl font-bold text-[#141414] tracking-[-0.02em] leading-snug group-hover:text-[#D9381E] transition-colors mb-1">
+        {post.data.title}
+      </h3>
+      <p class="text-xs sm:text-sm text-[#4A4843] line-clamp-2 leading-relaxed">
+        {post.data.description}
+      </p>
+    </div>
 
-    <!-- Description -->
-    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-6">
-      {post.data.description}
-    </p>
-  </div>
-
-  <div>
-    <!-- Tags -->
-    {post.data.tags.length > 0 && (
-      <div class="flex flex-wrap gap-1.5 mb-4 pt-4 border-t border-white/[0.06]">
-        {post.data.tags.slice(0, 3).map((tag) => (
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.03] text-zinc-400 border border-white/[0.06]">
-            #{tag}
-          </span>
-        ))}
+    <!-- READING TIME & ARROW -->
+    <div class="md:col-span-2 flex items-center md:justify-end gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] tabular-nums">
+      <span>{readTime}</span>
+      <span class="text-[#141414] group-hover:text-[#D9381E] group-hover:translate-x-1 transition-all" aria-hidden="true">→</span>
+    </div>
+  </a>
+) : (
+  <a
+    href={`/blog/${post.id}`}
+    class="group py-6 flex flex-col justify-between gap-4 no-underline hover:bg-[#EDEAE2]/60 transition-colors"
+    aria-label={`Read article: ${post.data.title}`}
+  >
+    <div>
+      <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] mb-3">
+        <span class="text-[#D9381E] font-semibold">{post.data.category}</span>
+        <span class="text-[#4A4843] tabular-nums">{readTime}</span>
       </div>
-    )}
 
-    <!-- Footer: Date + Read Link -->
-    <div class="flex items-center justify-between pt-3 border-t border-white/[0.04] text-xs">
-      <time datetime={post.data.publishDate.toISOString()} class="font-mono text-zinc-400 text-[11px]">
+      <h3 class="text-lg font-bold text-[#141414] tracking-[-0.02em] leading-snug mb-2 group-hover:text-[#D9381E] transition-colors">
+        {post.data.title}
+      </h3>
+
+      <p class="text-xs sm:text-sm text-[#4A4843] leading-relaxed line-clamp-3">
+        {post.data.description}
+      </p>
+    </div>
+
+    <div class="flex items-center justify-between pt-3 border-t border-[#141414]/12 font-mono text-[11px] uppercase tracking-[0.06em]">
+      <time datetime={post.data.publishDate.toISOString()} class="text-[#4A4843] tabular-nums">
         {formatDate(post.data.publishDate)}
       </time>
-      <span class="font-medium text-zinc-300 group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
-        <span>Read Article</span>
-        <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-        </svg>
+      <span class="text-[#141414] font-semibold group-hover:text-[#D9381E] transition-colors">
+        Read →
       </span>
     </div>
-  </div>
-</a>
+  </a>
+)}

@@ -20,26 +20,26 @@ const searchIndex = posts.map((post) => ({
   <label for="blog-search-input" class="sr-only">Search technical articles</label>
   <div class="relative">
     <svg
-      class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none"
+      class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4843] pointer-events-none"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
       aria-hidden="true"
     >
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
     </svg>
     <input
       type="search"
       id="blog-search-input"
-      placeholder="Search articles on Astro, Next.js, CWV, commerce..."
+      placeholder="Search articles: Astro, Next.js, CWV, commerce..."
       autocomplete="off"
-      class="w-full pl-11 pr-4 py-3 text-sm text-white placeholder-zinc-500 bg-[#111114]/90 border border-white/[0.08] focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 rounded-xl outline-none transition-all"
+      class="w-full pl-10 pr-4 py-3 text-sm text-[#141414] placeholder-[#4A4843]/75 bg-[#EDEAE2] border border-[#141414]/25 focus:border-[#D9381E] rounded-none outline-none transition-colors font-mono text-xs"
     />
   </div>
 
   <div
     id="blog-search-results"
-    class="hidden absolute top-full left-0 right-0 mt-2 z-50 max-h-80 overflow-y-auto rounded-2xl bg-[#111114]/95 border border-white/[0.12] backdrop-blur-xl shadow-2xl divide-y divide-white/[0.06]"
+    class="hidden absolute top-full left-0 right-0 mt-1 z-50 max-h-80 overflow-y-auto bg-[#F5F3EE] border border-[#141414] divide-y divide-[#141414]/15"
     role="listbox"
     aria-label="Search results"
   ></div>
@@ -52,7 +52,7 @@ const searchIndex = posts.map((post) => ({
   function renderResults(matches) {
     if (!results) return;
     if (!matches.length) {
-      results.innerHTML = `<p class="p-4 text-xs font-mono text-zinc-400 text-center">No articles found matching query.</p>`;
+      results.innerHTML = `<p class="p-4 font-mono text-xs text-[#4A4843] text-center">No articles found matching query.</p>`;
       results.classList.remove("hidden");
       return;
     }
@@ -61,12 +61,10 @@ const searchIndex = posts.map((post) => ({
       .slice(0, 8)
       .map(
         (item) => `
-        <a href="/blog/${item.slug}" class="block p-4 transition-colors hover:bg-white/[0.04] no-underline" role="option">
-          <div class="flex items-center gap-2 mb-1">
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${item.category}</span>
-          </div>
-          <p class="text-sm font-bold text-white mb-0.5">${item.title}</p>
-          <p class="text-xs text-zinc-400 line-clamp-1">${item.description}</p>
+        <a href="/blog/${item.slug}" class="block p-4 transition-colors hover:bg-[#EDEAE2] no-underline" role="option">
+          <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-[#D9381E] font-semibold mb-1">${item.category}</div>
+          <p class="text-sm font-bold text-[#141414] mb-0.5">${item.title}</p>
+          <p class="text-xs text-[#4A4843] line-clamp-1">${item.description}</p>
         </a>
       `,
       )

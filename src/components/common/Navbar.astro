@@ -1,160 +1,171 @@
 ---
-// Navbar.astro — Replicated from Bliex Astro Theme (https://bliex-astro.pages.dev/)
-// Features: Absolute header, fixed floating pill nav with scroll-triggered CTA expansion,
-// Urbanist typography, #de3000 hover accents, and frosted glass aesthetic.
+// Minimal single-line sticky Swiss editorial header with scroll-state surface shift
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
 const links = [
   {
     name: "Work",
-    href: "/#projects",
+    href: "/work",
     title: "Selected Case Studies & Engineering Work",
+    matchPrefix: "/work",
   },
   {
     name: "Services",
     href: "/#services",
     title: "Frontend & Full-Stack Services",
+    matchPrefix: "/hire-",
   },
   {
     name: "Process",
     href: "/#process",
-    title: "4-Step Engineering Delivery Process",
+    title: "Engineering Stack & Delivery Process",
+    matchPrefix: "",
   },
   {
     name: "Reviews",
     href: "/#testimonials",
-    title: "Verified Upwork Client Reviews",
+    title: "Verified Client Reviews",
+    matchPrefix: "",
   },
-  { name: "Blog", href: "/blog", title: "Engineering Blog" },
+  {
+    name: "Blog",
+    href: "/blog",
+    title: "Engineering Monograph & Articles",
+    matchPrefix: "/blog",
+  },
 ];
+
+function isNavActive(link: (typeof links)[number]): boolean {
+  if (!link.matchPrefix) return false;
+  return currentPath === link.matchPrefix || currentPath.startsWith(link.matchPrefix);
+}
 ---
 
-<header class="w-full absolute top-0 left-0 z-50 pointer-events-none transition-all duration-300 font-['Urbanist',sans-serif]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between pointer-events-auto relative">
-    <!-- BRAND LOGO (BLIEX STYLE WITH INFINITY/LINKED RING MARK) -->
+<header
+  id="site-header"
+  class="sticky top-0 z-50 w-full bg-[#F5F3EE]/90 border-b border-[#141414]/15 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+    <!-- LEFT MONOGRAM -->
     <a
       href="/"
-      class="flex items-center gap-2.5 group focus:outline-none"
-      aria-label="OP.dev Home"
+      class="group inline-flex items-center shrink-0 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
+      aria-label="OPT — Omprakash Tanwar"
     >
-      <div class="w-6 h-6 flex items-center justify-center text-white group-hover:text-[#de3000] transition-colors duration-300">
-        <svg
-          class="w-full h-full"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+      <svg
+        width="44"
+        height="32"
+        viewBox="0 0 44 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        class="shrink-0"
+      >
+        <rect
+          x="0.75"
+          y="0.75"
+          width="42.5"
+          height="30.5"
+          stroke="#141414"
+          stroke-width="1.5"
+          class="transition-[stroke] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:stroke-[#D9381E]"
+        />
+        <rect x="37" y="4" width="3" height="3" fill="#D9381E" />
+        <text
+          x="22"
+          y="16.5"
+          text-anchor="middle"
+          dominant-baseline="central"
+          fill="#141414"
+          class="font-mono font-semibold tracking-[0.08em]"
+          font-size="13"
         >
-          <circle cx="8" cy="12" r="5"></circle>
-          <circle cx="16" cy="12" r="5"></circle>
-        </svg>
-      </div>
-      <span class="font-bold text-xl tracking-tight text-white flex items-center">
-        OP<span class="text-white/60">.dev</span>
-      </span>
+          OPT
+        </text>
+      </svg>
     </a>
 
-    <!-- FLOATING CENTERED PILL NAV (DESKTOP) -->
-    <nav
-      id="floating-nav-pill"
-      aria-label="Primary Navigation"
-      class="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 items-center p-1 rounded-full bg-black/40 backdrop-blur-[20px] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-500"
-    >
-      <div class="flex items-center gap-0.5">
-        {links.map((link) => (
+    <!-- CENTER/RIGHT MONOSPACE NAV LINKS (DESKTOP) -->
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 lg:gap-8">
+      {links.map((link) => {
+        const active = isNavActive(link);
+        return (
           <a
             href={link.href}
             title={link.title}
-            class="nav-pill-link px-3.5 py-1 text-sm font-medium text-white/90 hover:text-white hover:bg-white/[0.12] rounded-full transition-all duration-300 tracking-[0.2px]"
+            aria-current={active ? "page" : undefined}
+            class:list={[
+              "editorial-underline font-mono text-[11px] uppercase tracking-[0.06em] transition-colors py-1 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]",
+              active ? "text-[#D9381E] font-semibold" : "text-[#4A4843] hover:text-[#141414]",
+            ]}
           >
             {link.name}
           </a>
-        ))}
-      </div>
-
-      <!-- EXPANDABLE CTA INSIDE PILL (REVEALED ON SCROLL) -->
-      <div
-        id="nav-pill-cta"
-        class="max-w-0 opacity-0 overflow-hidden transition-all duration-500 ease-out whitespace-nowrap flex items-center"
-      >
-        <a
-          href="/#contact"
-          class="ml-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-white text-[#181818] border border-white hover:bg-[#de3000] hover:border-[#de3000] hover:text-white transition-all duration-300 shadow-sm"
-        >
-          Book a Discovery Call
-        </a>
-      </div>
+        );
+      })}
     </nav>
 
-    <!-- RIGHT CTA BUTTON & MOBILE TOGGLE -->
-    <div class="flex items-center gap-3">
-      <!-- OUTER TOP-RIGHT CTA (FADES OUT WHEN PILL CTA EXPANDS ON SCROLL) -->
+    <!-- RIGHT AVAILABILITY & INQUIRE -->
+    <div class="flex items-center gap-4 shrink-0">
+      <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#141414] tabular-nums">
+        <span class="w-2 h-2 rounded-full bg-[#D9381E]" aria-hidden="true"></span>
+        <span>AVAILABLE FOR Q1 2027</span>
+      </div>
+
       <a
         href="/#contact"
-        id="nav-outer-cta"
-        class="hidden md:inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#181818] border border-white hover:bg-[#de3000] hover:border-[#de3000] hover:text-white transition-all duration-300 shadow-sm tracking-[0.2px]"
+        class="hidden md:inline-flex items-center px-3.5 py-1.5 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-[11px] uppercase tracking-[0.06em] rounded-none transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
       >
-        Book a Discovery Call
+        Inquire →
       </a>
 
-      <!-- MOBILE HAMBURGER BUTTON -->
+      <!-- MOBILE MENU TOGGLE -->
       <button
         id="menu-btn"
         type="button"
         aria-label="Toggle Navigation Menu"
         aria-expanded="false"
-        class="md:hidden flex items-center justify-center w-9 h-9 rounded-full text-white bg-black/40 backdrop-blur-md border border-white/[0.08] hover:bg-white/[0.1] transition-colors focus:outline-none"
+        class="md:hidden flex items-center justify-center w-9 h-9 border border-[#141414]/25 bg-[#F5F3EE] text-[#141414] hover:border-[#141414] rounded-none transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
       >
-        <svg
-          class="w-4 h-4 menu-open-icon"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          ></path>
+        <svg class="w-4 h-4 menu-open-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>
-        <svg
-          class="w-4 h-4 menu-close-icon hidden"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M6 18L18 6M6 6l12 12"
-          ></path>
+        <svg class="w-4 h-4 menu-close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"></path>
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- MOBILE MENU DRAWER (SLIDES DOWN UNDER HEADER) -->
+  <!-- MOBILE MENU DRAWER -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden fixed top-20 inset-x-4 p-6 rounded-2xl bg-black/90 backdrop-blur-2xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.8)] flex flex-col gap-3 text-center z-50 pointer-events-auto transition-all duration-300"
+    class="hidden md:hidden border-t border-[#141414]/15 bg-[#F5F3EE] px-4 py-5"
   >
-    {links.map((link) => (
-      <a
-        href={link.href}
-        class="mobile-nav-link text-base font-medium text-white/90 hover:text-[#de3000] hover:bg-white/[0.06] rounded-xl py-2 px-3 transition-colors"
-      >
-        {link.name}
-      </a>
-    ))}
-    <div class="pt-2 border-t border-white/[0.08]">
+    <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#141414] pb-3.5 mb-3.5 border-b border-[#141414]/15 tabular-nums">
+      <span class="w-2 h-2 rounded-full bg-[#D9381E]" aria-hidden="true"></span>
+      <span>AVAILABLE FOR Q1 2027</span>
+    </div>
+
+    <nav aria-label="Mobile Navigation" class="flex flex-col divide-y divide-[#141414]/10">
+      {links.map((link, idx) => (
+        <a
+          href={link.href}
+          class="mobile-nav-link flex items-center justify-between py-3 font-mono text-xs uppercase tracking-[0.06em] text-[#141414] hover:text-[#D9381E] transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
+        >
+          <span>{link.name}</span>
+          <span class="text-[#4A4843] tabular-nums">0{idx + 1}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="pt-4">
       <a
         href="/#contact"
-        class="mobile-nav-link flex items-center justify-center w-full py-2.5 rounded-full text-xs font-semibold bg-white text-[#181818] hover:bg-[#de3000] hover:text-white transition-colors tracking-[0.2px]"
+        class="mobile-nav-link flex items-center justify-center w-full py-3 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
       >
-        Book a Discovery Call
+        Start a Project →
       </a>
     </div>
   </div>
@@ -162,55 +173,46 @@ const links = [
 
 <script>
   function initNavbar() {
-    const pillCta = document.getElementById("nav-pill-cta");
-    const outerCta = document.getElementById("nav-outer-cta");
+    const header = document.getElementById("site-header");
     const menuBtn = document.getElementById("menu-btn");
     const mobileMenu = document.getElementById("mobile-menu");
     const openIcon = menuBtn?.querySelector(".menu-open-icon");
     const closeIcon = menuBtn?.querySelector(".menu-close-icon");
     const mobileLinks = document.querySelectorAll(".mobile-nav-link");
 
-    // Scroll-triggered pill button expansion (Matches Bliex GSAP behavior)
-    let isScrolled = false;
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      if (scrollY > 70 && !isScrolled) {
-        isScrolled = true;
-        pillCta?.classList.remove("max-w-0", "opacity-0");
-        pillCta?.classList.add("max-w-[200px]", "opacity-100");
-        outerCta?.classList.add("opacity-0", "pointer-events-none");
-      } else if (scrollY <= 70 && isScrolled) {
-        isScrolled = false;
-        pillCta?.classList.remove("max-w-[200px]", "opacity-100");
-        pillCta?.classList.add("max-w-0", "opacity-0");
-        outerCta?.classList.remove("opacity-0", "pointer-events-none");
-      }
+    const updateScrollState = () => {
+      if (!header) return;
+      const scrolled = window.scrollY > 12;
+      header.classList.toggle("bg-[#F5F3EE]/95", scrolled);
+      header.classList.toggle("bg-[#F5F3EE]/90", !scrolled);
+      header.classList.toggle("border-[#141414]/20", scrolled);
+      header.classList.toggle("border-[#141414]/15", !scrolled);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    updateScrollState();
 
-    // Mobile menu toggle
+    if (!menuBtn || !mobileMenu) return;
+
     const toggleMenu = () => {
-      const isHidden = mobileMenu?.classList.toggle("hidden");
+      const isHidden = mobileMenu.classList.toggle("hidden");
       const expanded = !isHidden;
-      menuBtn?.setAttribute("aria-expanded", String(expanded));
+      menuBtn.setAttribute("aria-expanded", String(expanded));
       openIcon?.classList.toggle("hidden", expanded);
       closeIcon?.classList.toggle("hidden", !expanded);
     };
 
-    menuBtn?.addEventListener("click", toggleMenu);
+    menuBtn.addEventListener("click", toggleMenu);
 
     mobileLinks.forEach((link) => {
       link.addEventListener("click", () => {
-        if (!mobileMenu?.classList.contains("hidden")) {
+        if (!mobileMenu.classList.contains("hidden")) {
           toggleMenu();
         }
       });
     });
   }
 
-  // Support initial load and Astro View Transitions
   initNavbar();
   document.addEventListener("astro:page-load", initNavbar);
 </script>

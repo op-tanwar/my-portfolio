@@ -2,36 +2,20 @@
 @import "./blog-prose.css";
 
 /* ==========================================================================
-   Design Tokens & Modern Typography for High-Converting Portfolio
+   Swiss Editorial / Technical Architect Monograph — Design Tokens
    ========================================================================== */
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-urbanist: "Urbanist", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #09090b;
-  --color-surface: #111114;
-  --color-surface-hover: #18181b;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.16);
-  --color-bliex-orange: #de3000;
-
-  --animate-rotate: rotate 20s linear infinite;
-  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --color-canvas: #F5F3EE;
+  --color-surface: #EDEAE2;
+  --color-ink: #141414;
+  --color-graphite: #4A4843;
+  --color-vermilion: #D9381E;
 }
 
-/* ==========================================================================
-   Keyframes
-   ========================================================================== */
-@keyframes rotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ==========================================================================
-   Base Styles
-   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -40,8 +24,9 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
-  background-color: #09090b;
+  color-scheme: light;
+  background-color: #F5F3EE;
+  color: #141414;
 }
 
 body {
@@ -50,33 +35,91 @@ body {
   overflow-x: clip;
   width: 100%;
   min-height: 100%;
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: #F5F3EE;
+  color: #141414;
   font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Hairline Glassmorphism Surface utility */
-.glass-panel {
-  background: rgba(17, 17, 20, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+::selection {
+  background-color: #D9381E;
+  color: #F5F3EE;
 }
 
-.glass-panel:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font-feature-settings: "ss01", "cv01";
 }
 
-.glass-panel-subtle {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+p,
+li,
+blockquote {
+  text-wrap: pretty;
 }
 
-.glass-panel-subtle:hover {
-  border-color: rgba(255, 255, 255, 0.14);
+/* Optical alignment for Instrument Serif italic accent words */
+.editorial-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  line-height: 0.96;
+  padding-right: 0.06em;
+  vertical-align: baseline;
+}
+
+.editorial-display {
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+/* Editorial Hairline & Link Utilities */
+.editorial-rule {
+  border-color: rgba(20, 20, 20, 0.15);
+}
+
+.editorial-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: #D9381E;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-underline:hover::after,
+.editorial-underline:focus-visible::after,
+.editorial-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

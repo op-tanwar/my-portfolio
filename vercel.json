@@ -1,6 +1,16 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/urbannursery",
+      "destination": "https://urbannursery-neon.vercel.app/urbannursery"
+    },
+    {
+      "source": "/urbannursery/:path*",
+      "destination": "https://urbannursery-neon.vercel.app/urbannursery/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
