@@ -6,34 +6,41 @@ export interface FaqItem {
 
 export const faqs: FaqItem[] = [
   {
-    question: "Why hire an Astro.js developer for marketing & e-commerce sites?",
+    question:
+      "How do you choose between Astro, Next.js, and React for a project?",
     answer:
-      "Astro v5's zero-JS island architecture renders pure semantic HTML and CSS by default, hydrating interactive components only when they scroll into view. This eliminates monolithic JavaScript bundles, delivering instant 0.4s First Contentful Paint (FCP), 98–100 Google Lighthouse scores, and superior search indexation compared to standard React or WordPress sites.",
+      "I pick the architecture that fits your business goals rather than forcing one framework. For content-driven marketing sites, blogs, and SEO landing pages, I use Astro paired with a headless CMS (like Sanity) to ship minimal JavaScript, fast load times, and 95–100 Lighthouse scores. For dynamic web apps, SaaS dashboards, and custom e-commerce storefronts, I build with Next.js (App Router), React, and TypeScript—backed by Node.js, MongoDB/PostgreSQL, and Stripe or Razorpay when full-stack functionality is needed.",
   },
   {
-    question: "How do you handle timezone overlap with UK and European clients?",
+    question:
+      "How do you handle timezone overlap with UK, European, and US clients?",
     answer:
       "I maintain 40 hours/week dedicated engineering availability with consistent working hour overlap across London (GMT), Central Europe (CET/CEST), and the US East Coast (EST). Communication is async-first via Linear, GitHub PRs, and Slack, supplemented by daily automated staging previews so you verify tangible progress every day without calendar friction.",
   },
   {
-    question: "What tech stack do you recommend for custom multi-vendor marketplaces?",
+    question:
+      "What tech stack do you recommend for custom multi-vendor marketplaces?",
     answer:
-      "For high-volume marketplaces like Urban Nursery, I architect with Next.js 15 (App Router) for streaming server rendering, Node.js/Express with MongoDB 2dsphere for sub-50ms geospatial radius queries, Redis for atomic multi-vendor cart locking, and Stripe Connect or Razorpay with double-entry integer-paise ledgers to eliminate rounding errors on vendor payouts.",
+      "For high-volume marketplaces like Urban Nursery, I architect with Next.js 15 (App Router) for streaming server rendering, Node.js/Express with MongoDB 2dsphere for fast geospatial radius queries, Redis for atomic multi-vendor cart locking, and Stripe Connect or Razorpay with double-entry integer-based (smallest currency unit) ledgers to avoid rounding errors on vendor payouts.",
   },
   {
-    question: "Can you migrate an existing WordPress or slow React site without losing SEO rankings?",
+    question:
+      "Can you migrate an existing WordPress or slow React site without losing SEO rankings?",
     answer:
-      "Yes. I conduct a rigorous pre-migration SEO audit preserving all legacy URL slugs, canonical links, schema markup, and image alts with automated 301 redirect maps. By replacing bloat with modern Astro or Next.js code, Core Web Vitals typically jump to 98–100, driving an immediate 20–40% improvement in organic search visibility.",
+      "Yes. I conduct a thorough pre-migration SEO audit preserving legacy URL slugs, canonical links, schema markup, and image alts with automated 301 redirect maps. By replacing bloat with modern Astro or Next.js code, Core Web Vitals typically jump to 95–100, supporting stronger organic search visibility over time.",
   },
   {
     question: "Do you sign NDAs and provide complete code ownership?",
     answer:
-      "Yes. All client engagements are NDA-protected from the initial discovery call. Upon milestone approval, you receive 100% intellectual property ownership of the source code, repositories, and environment configurations. Everything is written in strict TypeScript with comprehensive architectural handover documentation.",
+      "Yes. Client engagements are NDA-protected from the initial discovery call. Upon milestone approval, you receive full intellectual property ownership of the source code, repositories, and environment configurations. Everything is written in strict TypeScript with clear architectural handover documentation.",
   },
 ];
 ---
 
-<section id="faq" class="bg-[#EDEAE2] text-[#141414] py-14 sm:py-20 lg:py-24 border-b border-[#141414]/15 scroll-mt-16">
+<section
+  id="faq"
+  class="bg-[#EDEAE2] text-[#141414] py-14 sm:py-20 lg:py-24 border-b border-[#141414]/15 scroll-mt-16"
+>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <!-- LEFT STICKY COLUMN (3 COLS) -->
@@ -42,10 +49,12 @@ export const faqs: FaqItem[] = [
           05 / TECHNICAL FAQ
         </div>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-[#141414] mb-4">
-          Clear answers on <span class="editorial-serif">architecture</span> &amp; delivery.
+          Clear answers on <span class="editorial-serif">architecture</span>{" "}
+          &amp; delivery.
         </h2>
         <p class="text-sm text-[#4A4843] leading-relaxed">
-          Stack selection, European &amp; US timezone overlap, code ownership, and SEO-safe migrations.
+          Stack selection, European &amp; US timezone overlap, code ownership,
+          and SEO-safe migrations.
         </p>
       </div>
 
@@ -65,7 +74,10 @@ export const faqs: FaqItem[] = [
                   {faq.question}
                 </span>
               </div>
-              <span class="font-mono text-sm font-bold text-[#141414] group-open:text-[#D9381E] group-open:rotate-45 transition-transform duration-200 shrink-0 pt-0.5" aria-hidden="true">
+              <span
+                class="font-mono text-sm font-bold text-[#141414] group-open:text-[#D9381E] group-open:rotate-45 transition-transform duration-200 shrink-0 pt-0.5"
+                aria-hidden="true"
+              >
                 +
               </span>
             </summary>
