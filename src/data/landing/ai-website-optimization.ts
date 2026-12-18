@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const aiWebsiteOptimization: ServiceLandingConfig = {
   slug: "ai-website-optimization",
   keyword: "AI Website Optimization",
-  title: "AI Website Optimization | GEO, AEO & Technical SEO | Omprakash Tanwar",
+  title: "AI Search (GEO/AEO) & Technical SEO | Omprakash Tanwar",
   description:
-    "AI website optimization for ChatGPT, Perplexity, Claude, Gemini, and AI search visibility — structured data, semantic HTML, entity clarity, crawlability, and performance. Realistic GEO and AEO work for US, UK, EU, Canada, and Australia businesses.",
+    "Technical SEO and AI search optimization (GEO/AEO) with JSON-LD schema, semantic HTML, clean crawlability & sub-second speed for global businesses.",
   tags: [
     "AI Website Optimization",
     "Generative Engine Optimization",

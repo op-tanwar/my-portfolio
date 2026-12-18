@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const websiteMaintenanceServices: ServiceLandingConfig = {
   slug: "website-maintenance-services",
   keyword: "Website Maintenance Services",
-  title: "Website Maintenance Services | Updates, Security & Performance | Omprakash Tanwar",
+  title: "React & Next.js Website Maintenance | Omprakash Tanwar",
   description:
-    "Website maintenance services for React, Next.js, and Astro sites — dependency updates, bug fixes, performance monitoring, and security patches. Reliable retainer support for businesses in the US, UK, and EU.",
+    "Ongoing website maintenance for React, Next.js & Astro sites — dependency upgrades, bug fixes, security patches & CWV monitoring for global teams.",
   tags: [
     "Website Maintenance Services",
     "Website Maintenance Developer",

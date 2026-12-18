@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const improveCoreWebVitals: ServiceLandingConfig = {
   slug: "improve-core-web-vitals",
   keyword: "Improve Core Web Vitals",
-  title: "Improve Core Web Vitals | LCP, INP & CLS Fixes | Omprakash Tanwar",
+  title: "Improve Core Web Vitals Consultant | Omprakash Tanwar",
   description:
-    "Improve Core Web Vitals with metric-specific remediation for LCP, INP, and CLS — not vague performance audits. Field-data fixes for React, Next.js, and Astro sites serving US, UK, and EU traffic.",
+    "Fix failing Core Web Vitals with targeted LCP, INP & CLS engineering. Field-data optimization for React, Next.js & Astro sites serving global traffic.",
   tags: [
     "Improve Core Web Vitals",
     "Core Web Vitals Fix",
@@ -152,12 +152,13 @@ export const improveCoreWebVitals: ServiceLandingConfig = {
       metric: "Perf 100",
     },
     {
-      title: "YummyGummies",
-      type: "Ecommerce Frontend",
-      desc: "Next.js storefront engineered for sub-1s LCP on product routes — image strategy, ISR, and interaction paths tuned for mobile buyers.",
-      tags: ["Next.js", "LCP", "INP"],
+      title: "Urban Nursery",
+      type: "Next.js Marketplace Frontend",
+      desc: "Next.js 15 App Router storefront engineered for sub-0.8s LCP and 0.00 CLS — Server Component streaming, Redis cart caching, and aspect-ratio placeholders.",
+      tags: ["Next.js", "LCP", "INP", "0.00 CLS"],
       accent: "#38BDF8",
-      metric: "LCP <1s",
+      href: "/work/urban-nursery",
+      metric: "99/100 CWV",
     },
   ],
   faqs: [

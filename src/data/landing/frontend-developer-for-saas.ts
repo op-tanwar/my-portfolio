@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const frontendDeveloperForSaas: ServiceLandingConfig = {
   slug: "frontend-developer-for-saas",
   keyword: "Frontend Developer for SaaS",
-  title: "Frontend Developer for SaaS | Product UI, Auth & Billing | Omprakash Tanwar",
+  title: "React & Next.js Developer for SaaS | Omprakash Tanwar",
   description:
-    "Frontend developer for SaaS startups — onboarding flows, authenticated dashboards, Stripe billing UI, and marketing sites that convert. React, Next.js, and TypeScript for founders in the US, UK, and EU.",
+    "Frontend developer for SaaS teams — onboarding flows, TypeScript dashboards, Stripe billing UI & fast marketing sites for US, UK & European startups.",
   tags: [
     "Frontend Developer for SaaS",
     "SaaS UI Developer",

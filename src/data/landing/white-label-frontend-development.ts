@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const whiteLabelFrontendDevelopment: ServiceLandingConfig = {
   slug: "white-label-frontend-development",
   keyword: "White Label Frontend Development",
-  title: "White Label Frontend Development | Silent Delivery for Agencies | Omprakash Tanwar",
+  title: "White-Label Frontend Development | Omprakash Tanwar",
   description:
-    "White label frontend development for agencies — NDA-backed, client-facing delivery under your brand. Figma to production sites in Astro, React, and Next.js without your clients ever knowing you outsourced.",
+    "NDA-backed white-label frontend development for web agencies. Fast Astro, Next.js & React builds delivered silently under your agency brand worldwide.",
   tags: [
     "White Label Frontend Development",
     "White Label Web Developer",

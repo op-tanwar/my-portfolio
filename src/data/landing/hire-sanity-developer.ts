@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const hireSanityDeveloper: ServiceLandingConfig = {
   slug: "hire-sanity-developer",
   keyword: "Hire Sanity.io Developer",
-  title: "Hire Sanity.io Developer | Headless CMS & Structured Content | Omprakash Tanwar",
+  title: "Hire Sanity CMS & Astro Developer | Omprakash Tanwar",
   description:
-    "Hire a Sanity.io developer to build custom headless schemas, real-time preview workflows, block content editors, and fast React/Next.js/Astro frontend integrations.",
+    "Hire a Sanity.io developer for custom Studio v3 schemas, GROQ queries, visual previews & fast Astro or Next.js frontends. Remote for US, UK & EU teams.",
   tags: [
     "Hire Sanity Developer",
     "Sanity.io Freelancer",
@@ -143,12 +143,13 @@ export const hireSanityDeveloper: ServiceLandingConfig = {
   proofIntro: "Selected projects that rely heavily on Sanity.io and high-speed data fetching.",
   proof: [
     {
-      title: "YummyGummies",
-      type: "E-Commerce Headless Platform",
-      desc: "Structured commerce catalog powered entirely by Sanity, integrated with Next.js ISR and Stripe checkout flows. Complete with dynamic landing-page builders.",
-      tags: ["Next.js", "Sanity.io", "Stripe", "TypeScript"],
+      title: "Boutee UK",
+      type: "Astro + Sanity.io Storefront",
+      desc: "Bespoke UK luxury jewellery marketplace powered by Sanity CMS and Astro v5 — modular GROQ pipelines, editorial blog engine, and 98–100 Lighthouse speed.",
+      tags: ["Astro", "Sanity.io", "Tailwind CSS", "TypeScript"],
       accent: "#00fff7",
-      metric: "100% Dynamic Content",
+      href: "/work/boutee",
+      metric: "98–100 Lighthouse",
     },
     {
       title: "Marketing Website Remodel",

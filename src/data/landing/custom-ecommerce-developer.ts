@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const customEcommerceDeveloper: ServiceLandingConfig = {
   slug: "custom-ecommerce-developer",
   keyword: "Custom E-Commerce & Multi-Vendor Marketplace Developer",
-  title: "Custom E-Commerce & Multi-Vendor Marketplace Developer | Omprakash Tanwar",
+  title: "Custom eCommerce & Marketplace Dev | Omprakash Tanwar",
   description:
-    "Hire a full-stack engineer for custom multi-vendor marketplaces, hyperlocal e-commerce, and high-concurrency payment platforms. Next.js 15, Redis, MongoDB 2dsphere, and Stripe/Razorpay integrations for UK, EU, and US founders.",
+    "Custom eCommerce developer for multi-vendor marketplaces, Next.js storefronts, Redis carts & Stripe/Razorpay payouts. Sub-second speed for global founders.",
   tags: [
     "Custom E-Commerce Developer",
     "Multi-Vendor Marketplace Developer",
@@ -237,11 +237,11 @@ export const customEcommerceDeveloper: ServiceLandingConfig = {
   ],
   testimonial: {
     quote:
-      "Omprakash architected our marketplace with deep technical precision. His implementation of the Redis cart caching layer, geospatial vendor radius, and payment split logic allowed us to launch smoothly without a single payment discrepancy. Highly recommended for complex commerce.",
-    author: "Rishabh Sharma",
-    role: "Founder & Operations Lead",
+      "Omprakash engineered a complex marketplace system with multi-vendor split carts, geospatial filtering, and Razorpay checkout that ran smoothly from day one. His technical decisions around MongoDB geospatial indexing and Redis cart caching saved us months of rework.",
+    author: "Urban Nursery Operations",
+    role: "Founding Team",
     company: "Urban Nursery",
-    location: "Hyperlocal E-Commerce",
-    metric: "<0.8s LCP · 100% Payout Accuracy",
+    location: "Verified Client Delivery",
+    metric: "<0.8s LCP · 100% Payout Integrity",
   },
 };

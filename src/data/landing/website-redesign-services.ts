@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const websiteRedesignServices: ServiceLandingConfig = {
   slug: "website-redesign-services",
   keyword: "Website Redesign Services",
-  title: "Website Redesign Services | Figma to Fast Production | Omprakash Tanwar",
+  title: "Website Redesign & Rebuild Services | Omprakash Tanwar",
   description:
-    "Website redesign services that modernize your brand, fix mobile UX, and improve Core Web Vitals — without losing SEO. Figma-to-code delivery on Astro, Next.js, and React for businesses in the US, UK, and EU.",
+    "Modern website redesign services in Astro, Next.js & React without losing SEO. Pixel-faithful Figma delivery & sub-second speed for global brands.",
   tags: [
     "Website Redesign Services",
     "Website Redesign Developer",

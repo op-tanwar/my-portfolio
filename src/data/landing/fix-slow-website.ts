@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const fixSlowWebsite: ServiceLandingConfig = {
   slug: "fix-slow-website",
   keyword: "Fix Slow Website",
-  title: "Fix Slow Website | Fast Turnaround for Business Sites | Omprakash Tanwar",
+  title: "Fix Slow Website & Speed Recovery | Omprakash Tanwar",
   description:
-    "Fix a slow website when customers complain, bounce rates spike, or checkout feels stuck. Practical frontend remediation for React, Next.js, Astro, and WordPress — remote for US, UK, and EU businesses.",
+    "Fix a slow website hurting rankings and checkout conversions. Practical speed recovery for React, Next.js, Astro & WordPress for US, UK & EU teams.",
   tags: [
     "Fix Slow Website",
     "Slow Website Fix",

@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const landingPageOptimization: ServiceLandingConfig = {
   slug: "landing-page-optimization",
   keyword: "Landing Page Optimization",
-  title: "Landing Page Optimization | CRO, Ads & Speed | Omprakash Tanwar",
+  title: "Landing Page Speed & CRO Optimization | Omprakash Tanwar",
   description:
-    "Landing page optimization for Google Ads and Meta campaigns — conversion structure, Core Web Vitals, forms, and CTA clarity. Practical CRO for startups and marketing teams in the US, UK, EU, Canada, and Australia.",
+    "Optimize paid acquisition landing pages for Google Ads & Meta — faster LCP, clearer conversion hierarchy & clean forms for US, UK & EU growth teams.",
   tags: [
     "Landing Page Optimization",
     "Landing Page Conversion Optimization",
@@ -180,12 +180,13 @@ export const landingPageOptimization: ServiceLandingConfig = {
       metric: "Perf 100",
     },
     {
-      title: "YummyGummies",
+      title: "Urban Nursery",
       type: "Conversion-Critical Routes",
-      desc: "Ecommerce frontend where route speed and checkout trust matter — the same priorities as high-intent landing funnels: clear hierarchy, fast LCP, and no accidental script tax.",
-      tags: ["Next.js", "LCP", "Funnel UX"],
+      desc: "Next.js marketplace storefront where route speed, geospatial store matching, and checkout clarity drive conversion — sub-0.8s LCP with zero accidental script bloat.",
+      tags: ["Next.js", "LCP <0.8s", "Funnel UX"],
       accent: "#f7df1e",
-      metric: "LCP focused",
+      href: "/work/urban-nursery",
+      metric: "99/100 CWV",
     },
   ],
   faqs: [

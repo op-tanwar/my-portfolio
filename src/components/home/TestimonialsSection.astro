@@ -73,41 +73,7 @@ const testimonials: Testimonial[] = [
 
 // Duplicate list for seamless infinite marquee loop
 const marqueeTestimonials = [...testimonials, ...testimonials];
-
-// JSON-LD Structured Data for SEO
-const reviewSchema = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Client Reviews & Testimonials for Omprakash Tanwar",
-  description:
-    "Verified Upwork client reviews for frontend engineering, Astro, Next.js, React, and web performance optimization from UK, Swiss, and US clients.",
-  itemListElement: testimonials.map((t, idx) => ({
-    "@type": "ListItem",
-    position: idx + 1,
-    item: {
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: t.clientName,
-      },
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: t.rating.toString(),
-        bestRating: "5",
-      },
-      reviewBody: t.content,
-      itemReviewed: {
-        "@type": "Person",
-        name: "Omprakash Tanwar",
-        jobTitle: "Senior Frontend & Full-Stack Engineer",
-      },
-    },
-  })),
-};
 ---
-
-<!-- JSON-LD SEO Schema -->
-<script type="application/ld+json" set:html={JSON.stringify(reviewSchema)} />
 
 <section
   id="testimonials"

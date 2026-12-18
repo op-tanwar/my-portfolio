@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const websiteRedesignOrNewSite: ServiceLandingConfig = {
   slug: "website-redesign-or-new-site",
   keyword: "Website Redesign or New Website",
-  title: "Website Redesign or New Website | Decision & Delivery | Omprakash Tanwar",
+  title: "Website Redesign vs New Build Guide | Omprakash Tanwar",
   description:
-    "Website redesign or new website — decide whether to refresh, rebuild, or migrate. SEO-safe planning, modern Astro/Next.js/React delivery, and honest ROI guidance for businesses in the US, UK, EU, Canada, and Australia.",
+    "Decide between a website redesign or clean rebuild. Honest technical scoping, SEO preservation & modern Astro/Next.js delivery for US, UK & EU teams.",
   tags: [
     "Website Redesign or New Website",
     "Website Redesign vs New Build",

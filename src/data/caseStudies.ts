@@ -27,6 +27,13 @@ export interface CaseStudy {
   displayUrl: string;
   seoTitle: string;
   seoDescription: string;
+  datePublished: string;
+  dateModified: string;
+  relatedServices: {
+    label: string;
+    href: string;
+    desc: string;
+  }[];
   impactMetrics: CaseStudyMetric[];
   executiveSummary: string;
   deliverables: string[];
@@ -78,8 +85,27 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: "https://urbannursery-neon.vercel.app",
     githubUrl: "https://github.com/optanwar",
     displayUrl: "urbannursery-neon.vercel.app",
-    seoTitle: "Urban Nursery Case Study | Hyperlocal Multi-Vendor E-Commerce Marketplace",
-    seoDescription: "Technical deep-dive into building Urban Nursery: Next.js App Router, MongoDB 2dsphere 12km geospatial queries, Redis session cart, and double-entry vendor ledger.",
+    seoTitle: "Urban Nursery E-Commerce Case Study",
+    seoDescription: "Next.js 15 multi-vendor marketplace with MongoDB 2dsphere 12km search, Redis cart caching, and double-entry payouts achieving 99/100 Lighthouse.",
+    datePublished: "2025-02-15",
+    dateModified: "2026-10-01",
+    relatedServices: [
+      {
+        label: "Custom E-Commerce & Marketplace Developer",
+        href: "/custom-ecommerce-developer",
+        desc: "Multi-vendor split carts, geospatial discovery, and Stripe/Razorpay ledgers.",
+      },
+      {
+        label: "Hire Next.js Developer",
+        href: "/hire-nextjs-developer",
+        desc: "App Router, Server Components streaming, and sub-second commerce UIs.",
+      },
+      {
+        label: "Full-Stack Developer for Startups",
+        href: "/frontend-developer-for-startups",
+        desc: "MVP-to-scale product engineering for founders across the US, UK, and EU.",
+      },
+    ],
     impactMetrics: [
       { label: "Core Web Vitals", value: "99/100", detail: "Lighthouse Performance" },
       { label: "LCP Speed", value: "<0.8s", detail: "Server Component Streaming" },
@@ -226,8 +252,27 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: "https://www.boutee.co.uk/",
     githubUrl: "https://github.com/optanwar/boutee-website-upwork",
     displayUrl: "boutee.co.uk",
-    seoTitle: "Boutee Case Study | UK Luxury Jewellery Marketplace in Astro.js & Sanity",
-    seoDescription: "How I engineered Boutee.co.uk using Astro v5, Sanity Headless CMS, and Tailwind CSS. 98–100 Lighthouse score, 0.4s FCP, zero JS baseline, 5.0★ Upwork review.",
+    seoTitle: "Boutee UK: Astro & Sanity CMS Case Study",
+    seoDescription: "UK luxury jewellery marketplace engineered in Astro v5, Sanity CMS & Tailwind CSS — 98–100 Lighthouse score, 0.4s FCP, and 5.0★ Upwork review.",
+    datePublished: "2024-10-20",
+    dateModified: "2026-10-01",
+    relatedServices: [
+      {
+        label: "Hire Astro Developer",
+        href: "/hire-astro-developer",
+        desc: "Zero-JS islands architecture for sub-second marketing and editorial stores.",
+      },
+      {
+        label: "Hire Sanity.io CMS Developer",
+        href: "/hire-sanity-developer",
+        desc: "Custom Studio v3 schemas, GROQ pipelines, and live editorial previews.",
+      },
+      {
+        label: "Figma to Code Developer",
+        href: "/figma-to-code-developer",
+        desc: "1:1 pixel-faithful translation with Tailwind CSS and WCAG AA accessibility.",
+      },
+    ],
     impactMetrics: [
       { label: "Lighthouse Performance", value: "98–100", detail: "Mobile & Desktop Verified" },
       { label: "Initial JS Payload", value: "~0kb", detail: "Zero-JS Island Architecture" },
@@ -369,8 +414,27 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: "https://github.com/optanwar",
     githubUrl: "https://github.com/optanwar",
     displayUrl: "goquant-orderbook.internal",
-    seoTitle: "GoQuant Orderbook Case Study | Real-Time Crypto Trading UI in React",
-    seoDescription: "Deep dive into the GoQuant real-time orderbook: React, WebSockets, Redux Toolkit, virtualized DOM rendering, and 60fps performance under 500+ updates/sec.",
+    seoTitle: "GoQuant React Orderbook Case Study",
+    seoDescription: "Institutional crypto orderbook in React, WebSockets, Redux Toolkit & Canvas rendering 500+ updates/sec at steady 60 FPS with sub-100ms latency.",
+    datePublished: "2025-01-25",
+    dateModified: "2026-10-01",
+    relatedServices: [
+      {
+        label: "Hire React & TypeScript Developer",
+        href: "/hire-react-developer",
+        desc: "High-frequency WebSocket UIs, virtualized grids, and 60fps state architecture.",
+      },
+      {
+        label: "Hire TypeScript Developer",
+        href: "/hire-typescript-developer",
+        desc: "Strict type safety across complex client state and streaming APIs.",
+      },
+      {
+        label: "Frontend Developer for SaaS",
+        href: "/frontend-developer-for-saas",
+        desc: "Data-dense dashboards, real-time tooling, and resilient product UI.",
+      },
+    ],
     impactMetrics: [
       { label: "Stream Latency", value: "<100ms", detail: "End-to-End WebSocket Pipeline" },
       { label: "Update Throughput", value: "500+/sec", detail: "Tick Ingestion Capacity" },
@@ -512,8 +576,27 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: "https://www.schooldekho.org/",
     githubUrl: "https://github.com/optanwar/school",
     displayUrl: "schooldekho.org",
-    seoTitle: "SchoolDekho Case Study | Programmatic SEO Directory & Comparison Engine",
-    seoDescription: "How I engineered SchoolDekho.org: React, Node.js, MongoDB compound indexing, programmatic SEO for 1,000+ schools, and sub-350ms search response.",
+    seoTitle: "SchoolDekho Programmatic SEO Case Study",
+    seoDescription: "Full-stack React, Node.js, and MongoDB school directory indexing 1,000+ institutions with sub-350ms search latency and Top 3 Google rankings.",
+    datePublished: "2024-08-10",
+    dateModified: "2026-10-01",
+    relatedServices: [
+      {
+        label: "Hire React Developer",
+        href: "/hire-react-developer",
+        desc: "Multi-facet parametric search UIs, interactive maps, and fast directory apps.",
+      },
+      {
+        label: "Website Performance Optimization",
+        href: "/website-performance-optimization",
+        desc: "Core Web Vitals remediation, bundle splitting, and sub-second search speed.",
+      },
+      {
+        label: "WordPress to Astro Migration",
+        href: "/wordpress-to-astro-migration",
+        desc: "Programmatic SEO architecture and fast HTML-first content delivery.",
+      },
+    ],
     impactMetrics: [
       { label: "Indexed Schools", value: "1,000+", detail: "Institutional Profiles" },
       { label: "Google Visibility", value: "Top 3", detail: "Primary Target Keywords" },

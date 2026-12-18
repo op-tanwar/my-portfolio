@@ -58,7 +58,7 @@ const nextUrl =
       itemUrls: pageItems.map((post) => `${siteUrl}/blog/${post.id}`),
     }),
     buildBreadcrumbSchema([
-      { name: "Home", url: siteUrl },
+      { name: "Home", url: `${siteUrl}/` },
       { name: "Blog", url: canonical },
     ]),
   ]}

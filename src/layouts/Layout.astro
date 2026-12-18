@@ -41,8 +41,8 @@ interface Props {
 const siteUrl = getSiteUrl(Astro.site);
 
 const {
-  title = "Frontend Developer | Hire React, Next.js & Astro Expert | Omprakash Tanwar",
-  description = "Hire Omprakash Tanwar — Senior Frontend Consultant specializing in React, Next.js, Astro, TypeScript, and Tailwind CSS. High-performance, SEO-optimized web applications for US, UK & European clients.",
+  title = "Hire Astro, Next.js & React Developer | Omprakash Tanwar",
+  description = "Top-Rated Full-Stack & Frontend Developer specializing in Astro, Next.js, React, TypeScript & custom eCommerce. Sub-second speed for US, UK & EU clients.",
   canonical,
   ogType = "website",
   ogImage = absoluteImageUrl(DEFAULT_OG_IMAGE, siteUrl),
@@ -56,7 +56,8 @@ const {
   nextUrl,
 } = Astro.props;
 
-const canonicalUrl = canonical || `${siteUrl}/`;
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const canonicalUrl = canonical || (pathname === "/" ? `${siteUrl}/` : `${siteUrl}${pathname}`);
 const robotsContent = noindex
   ? "noindex, follow"
   : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -108,13 +109,21 @@ const structuredData =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Typography: Plus Jakarta Sans, Inter, JetBrains Mono, Urbanist -->
+    <!-- Typography: Plus Jakarta Sans, Inter, JetBrains Mono, Urbanist (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />

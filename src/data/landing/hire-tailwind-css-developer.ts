@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const hireTailwindCssDeveloper: ServiceLandingConfig = {
   slug: "hire-tailwind-css-developer",
   keyword: "Hire Tailwind CSS Developer",
-  title: "Hire Tailwind CSS Developer | Design Systems & Pixel-Perfect UI | Omprakash Tanwar",
+  title: "Hire Tailwind CSS Frontend Developer | Omprakash Tanwar",
   description:
-    "Hire a Tailwind CSS developer for production UI systems, Figma-faithful layouts, and responsive marketing pages. Utility-first craft with tokens, components, and performance for teams worldwide.",
+    "Hire a Tailwind CSS developer for scalable design systems, Figma-faithful UIs & responsive web apps. Clean TypeScript components for global product teams.",
   tags: [
     "Hire Tailwind CSS Developer",
     "Tailwind CSS Developer for Hire",

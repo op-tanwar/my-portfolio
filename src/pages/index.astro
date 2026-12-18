@@ -10,60 +10,18 @@ import ContactSection from "../components/home/ContactSection.astro";
 import { getSiteUrl } from "../lib/site";
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildProfessionalServiceSchema,
   buildWebPageSchema,
 } from "../lib/seo";
 
 const siteUrl = getSiteUrl(Astro.site);
-const title =
-  "Senior Frontend & Full-Stack Engineer | Hire Astro.js, Next.js & Custom E-Commerce Expert | Omprakash Tanwar";
+const title = "Hire Astro, Next.js & React Developer | Omprakash Tanwar";
 const description =
-  "Hire Omprakash Tanwar — Senior Frontend & Full-Stack Engineer specializing in Astro v5, Next.js 15, React, TypeScript, and Custom Multi-Vendor E-Commerce marketplaces. Serving European, UK & US tech founders with 98–100 Lighthouse speed and seamless CET/GMT overlap.";
+  "Top-Rated Full-Stack & Frontend Developer specializing in Astro, Next.js, React, TypeScript & custom eCommerce. Sub-second speed for US, UK & EU clients.";
 const canonical = `${siteUrl}/`;
 
-// FAQPage JSON-LD Schema
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
-
-// Detailed Professional Person Schema
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Omprakash Tanwar",
-  jobTitle: "Senior Frontend & Full-Stack Engineer",
-  url: siteUrl,
-  sameAs: [
-    "https://github.com/optanwar",
-    "https://www.linkedin.com/in/optanwar/",
-    "https://www.upwork.com/freelancers/~013f75d3791e17fa5d",
-  ],
-  knowsAbout: [
-    "Astro.js",
-    "Next.js App Router",
-    "React.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "Custom E-Commerce",
-    "Multi-Vendor Marketplaces",
-    "Core Web Vitals Optimization",
-    "Technical SEO",
-    "Sanity.io CMS",
-    "MongoDB Geospatial 2dsphere",
-    "Redis Caching",
-    "Stripe API",
-  ],
-  areaServed: ["United Kingdom", "Switzerland", "Germany", "Netherlands", "European Union", "United States", "Worldwide"],
-};
+const faqSchema = buildFaqSchema(faqs);
 ---
 
 <Layout
@@ -73,16 +31,14 @@ const personSchema = {
   tags={[
     "Astro Developer",
     "Hire Astro Developer",
-    "Next.js Developer",
-    "React Frontend Engineer",
-    "Custom E-Commerce Developer",
-    "Multi-Vendor Marketplace Developer",
+    "Next.js Freelance Developer",
+    "React TypeScript Frontend Developer",
+    "Custom eCommerce Developer",
+    "Full-Stack Web Developer for Startups",
+    "Astro Sanity CMS Developer",
     "Core Web Vitals Consultant",
-    "Figma to Code Specialist",
-    "UK and European Timezone",
   ]}
   jsonLd={[
-    personSchema,
     buildProfessionalServiceSchema(siteUrl),
     faqSchema,
     buildWebPageSchema({

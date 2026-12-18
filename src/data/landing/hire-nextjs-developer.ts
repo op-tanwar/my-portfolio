@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const hireNextjsDeveloper: ServiceLandingConfig = {
   slug: "hire-nextjs-developer",
   keyword: "Hire Next.js Developer",
-  title: "Hire Next.js Developer | App Router, E-Commerce & SaaS | Omprakash Tanwar",
+  title: "Hire Next.js Freelance Developer | Omprakash Tanwar",
   description:
-    "Hire a senior Next.js developer for App Router web apps, SaaS dashboards, and high-concurrency custom e-commerce. TypeScript, Server Components streaming, sub-second LCP, and full UK, EU, and US working overlap.",
+    "Hire a Next.js freelance developer for App Router SaaS apps, dashboards & custom eCommerce. Clean TypeScript, sub-second LCP & US/UK/EU timezone overlap.",
   tags: [
     "Hire Next.js Developer",
     "Hire Next.js Freelance Engineer",
@@ -233,11 +233,11 @@ export const hireNextjsDeveloper: ServiceLandingConfig = {
   ],
   testimonial: {
     quote:
-      "Omprakash architected our Next.js App Router platform with phenomenal engineering discipline. His mastery of Server Components, Redis caching, and API routing delivered sub-second load times and zero production regressions. A true senior full-stack engineer.",
-    author: "Rishabh Sharma",
-    role: "Founder & Product Lead",
+      "Omprakash engineered a complex marketplace system with multi-vendor split carts, geospatial filtering, and Razorpay checkout that ran smoothly from day one. His technical decisions around MongoDB geospatial indexing and Redis cart caching saved us months of rework.",
+    author: "Urban Nursery Operations",
+    role: "Founding Team",
     company: "Urban Nursery",
-    location: "Global E-Commerce",
-    metric: "<0.8s LCP · 100% Milestone Delivery",
+    location: "Verified Client Delivery",
+    metric: "<0.8s LCP · 99/100 Lighthouse",
   },
 };

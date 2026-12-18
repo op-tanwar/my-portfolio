@@ -39,9 +39,6 @@ const budgetRanges = [
 ---
 
 <section id="contact" class="py-24 sm:py-32 relative scroll-mt-20">
-  <!-- Hidden Access Key meta -->
-  <meta id="w3f-key" data-key={web3formsKey} />
-
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- SECTION HEADER -->
@@ -203,7 +200,7 @@ const budgetRanges = [
           </div>
 
           <!-- FORM FIELDS -->
-          <form id="contact-form" class="space-y-6">
+          <form id="contact-form" data-w3f-key={web3formsKey} class="space-y-6">
             
             <!-- NAME & EMAIL -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -238,10 +235,10 @@ const budgetRanges = [
 
             <!-- SERVICE / PROJECT TYPE PILLS -->
             <div>
-              <label class="block text-xs font-medium text-zinc-300 mb-2">
+              <span id="label-service-type" class="block text-xs font-medium text-zinc-300 mb-2">
                 Project Service Needed
-              </label>
-              <div class="flex flex-wrap gap-2">
+              </span>
+              <div class="flex flex-wrap gap-2" role="group" aria-labelledby="label-service-type">
                 {
                   projectServices.map((service) => {
                     const isSelected =
@@ -284,10 +281,10 @@ const budgetRanges = [
 
             <!-- BUDGET PILLS -->
             <div>
-              <label class="block text-xs font-medium text-zinc-300 mb-2">
+              <span id="label-budget-range" class="block text-xs font-medium text-zinc-300 mb-2">
                 Expected Budget Range
-              </label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              </span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-labelledby="label-budget-range">
                 {
                   budgetRanges.map((budget) => (
                     <button
@@ -318,7 +315,7 @@ const budgetRanges = [
                 class="w-full px-4 py-3 rounded-xl bg-zinc-950/80 border border-white/[0.08] focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 text-sm text-white placeholder-zinc-500 outline-none transition-all resize-none"
               ></textarea>
               <div class="flex justify-end mt-1">
-                <span id="char-count" class="text-[11px] font-mono text-zinc-500">0 / 600</span>
+                <span id="char-count" class="text-[11px] font-mono text-zinc-400">0 / 600</span>
               </div>
             </div>
 
@@ -355,8 +352,8 @@ const budgetRanges = [
 <script>
   (function () {
     // ── Get Web3Forms access key ──
-    const keyMeta = document.getElementById("w3f-key") as HTMLMetaElement | null;
-    const ACCESS_KEY = keyMeta?.dataset.key ?? "";
+    const formEl = document.getElementById("contact-form") as HTMLFormElement | null;
+    const ACCESS_KEY = formEl?.dataset.w3fKey ?? "";
 
     // ── DOM refs ──
     const copyEmailBtn = document.getElementById("copy-email-btn");
@@ -371,7 +368,6 @@ const budgetRanges = [
     const btnText = document.getElementById("btn-text");
     const btnIcon = document.getElementById("btn-icon");
     const btnSpinner = document.getElementById("btn-spinner");
-    const formEl = document.getElementById("contact-form");
     const formSuccess = document.getElementById("form-success");
     const formError = document.getElementById("form-error");
     const errorMsg = document.getElementById("error-msg");

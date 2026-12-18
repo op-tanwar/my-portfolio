@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const hireTypescriptDeveloper: ServiceLandingConfig = {
   slug: "hire-typescript-developer",
   keyword: "Hire TypeScript Developer",
-  title: "Hire TypeScript Developer | Typed Frontends & Safer Refactors | Omprakash Tanwar",
+  title: "Hire TypeScript Frontend Developer | Omprakash Tanwar",
   description:
-    "Hire a TypeScript developer for production frontends, shared types, API contracts, and refactors that do not break on deploy. React, Next.js, and Astro — for startups and product teams in the US, UK, and EU.",
+    "Hire a TypeScript developer for strict type-safe React, Next.js & Astro frontends, API contracts, and clean refactors for US, UK & European startups.",
   tags: [
     "Hire TypeScript Developer",
     "TypeScript Developer for Hire",

@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const frontendDeveloperForAgencies: ServiceLandingConfig = {
   slug: "frontend-developer-for-agencies",
   keyword: "Frontend Developer for Web Agencies",
-  title: "Frontend Developer for Web Agencies | White-Label Partner | Omprakash Tanwar",
+  title: "Frontend Developer for Web Agencies | Omprakash Tanwar",
   description:
-    "Hire a frontend developer for web agencies — white-label Astro, Next.js, and React delivery. Figma implementation, performance, and reliable capacity behind your client relationships.",
+    "Reliable freelance frontend partner for US, UK & EU digital agencies. Figma-to-Astro/Next.js builds, clean TypeScript & predictable sprint capacity.",
   tags: [
     "Frontend Developer for Web Agencies",
     "White Label Frontend Developer",
@@ -152,12 +152,13 @@ export const frontendDeveloperForAgencies: ServiceLandingConfig = {
       metric: "Perf 100",
     },
     {
-      title: "YummyGummies",
-      type: "Complex frontend scope",
-      desc: "Ecommerce-grade Next-style delivery with payments and CMS — shows capacity beyond brochure pages.",
-      tags: ["Next.js", "Stripe", "Sanity"],
+      title: "Urban Nursery",
+      type: "Complex full-stack marketplace scope",
+      desc: "Next.js 15 multi-vendor marketplace with Redis cart caching, geospatial filtering, and automated split payouts — shows capacity beyond brochure pages.",
+      tags: ["Next.js", "Redis", "MongoDB", "TypeScript"],
       accent: "#00fff7",
-      metric: "Full storefront",
+      href: "/work/urban-nursery",
+      metric: "Full marketplace",
     },
   ],
   faqs: [

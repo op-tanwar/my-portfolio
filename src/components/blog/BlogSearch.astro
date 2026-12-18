@@ -52,7 +52,7 @@ const searchIndex = posts.map((post) => ({
   function renderResults(matches) {
     if (!results) return;
     if (!matches.length) {
-      results.innerHTML = `<p class="p-4 text-xs font-mono text-zinc-500 text-center">No articles found matching query.</p>`;
+      results.innerHTML = `<p class="p-4 text-xs font-mono text-zinc-400 text-center">No articles found matching query.</p>`;
       results.classList.remove("hidden");
       return;
     }

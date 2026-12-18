@@ -64,20 +64,20 @@ const pageItems = listingPosts;
     <!-- ════════════ BREADCRUMB & HERO HEADER ════════════ -->
     <div class="max-w-4xl mb-12 sm:mb-16">
       <!-- Breadcrumb -->
-      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-mono text-zinc-500">
-        <a href="/" class="hover:text-zinc-300 transition-colors">Home</a>
-        <span>/</span>
-        <a href="/blog" class="hover:text-zinc-300 transition-colors">Blog</a>
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-mono text-zinc-400">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
         {activeCategory && (
           <>
-            <span>/</span>
-            <span class="text-zinc-300 capitalize">{activeCategory}</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-emerald-400 capitalize">{activeCategory}</span>
           </>
         )}
         {activeTag && (
           <>
-            <span>/</span>
-            <span class="text-zinc-300">#{activeTag}</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-emerald-400">#{activeTag}</span>
           </>
         )}
       </nav>
@@ -123,6 +123,7 @@ const pageItems = listingPosts;
     )}
 
     <!-- ════════════ ARTICLE BENTO GRID ════════════ -->
+    <h2 class="sr-only">Articles</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-blog-grid>
       {pageItems.map((post, i) => (
         <BlogCard post={post} index={i} />
@@ -158,9 +159,9 @@ const pageItems = listingPosts;
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           Direct Engineering Consultation
         </div>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.03em] mb-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.03em] mb-3">
           Need a senior engineer to implement this on your site?
-        </h3>
+        </h2>
         <p class="text-sm text-zinc-400 leading-relaxed">
           I help European and US founders ship sub-second marketing sites, scalable React/Next.js web apps, and custom multi-vendor marketplaces. Available for weekly sprints or fixed milestones.
         </p>

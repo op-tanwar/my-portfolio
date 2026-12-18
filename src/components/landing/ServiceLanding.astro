@@ -20,7 +20,7 @@ const siteUrl = getSiteUrl(Astro.site);
 const canonical = `${siteUrl}/${config.slug}`;
 
 const breadcrumbSchema = buildBreadcrumbSchema([
-  { name: "Home", url: siteUrl },
+  { name: "Home", url: `${siteUrl}/` },
   { name: "Services", url: `${siteUrl}/#services` },
   { name: config.keyword, url: canonical },
 ]);
@@ -93,15 +93,15 @@ const benchmarkMetrics = config.benchmarkMetrics || [
   { label: "Working Overlap", value: "CET / GMT", desc: "Direct async Slack/Linear" },
 ];
 
-// Default verified client review
+// Default verified client review (Boutee UK — Billy W.)
 const testimonial = config.testimonial || {
   quote:
-    "Omprakash is an exceptional engineer. He understood our performance requirements and architectural goals immediately, delivering sub-second load times, clean TypeScript, and 99/100 Lighthouse scores. Seamless communication throughout.",
-  author: "James Thorne",
-  role: "Founder & Product Director",
-  company: "Boutee London",
+    "From the outset, Omprakash was excellent—highly responsive, quick to deliver, and the quality of his code exceeded my expectations. What began as a small request evolved into Omprakash building around 95% of the entire site.",
+  author: "Billy W.",
+  role: "Founder & Director",
+  company: "Boutee",
   location: "United Kingdom",
-  metric: "99/100 Lighthouse · 5.0★ Review",
+  metric: "98–100 Lighthouse · 5.0★ Upwork Review",
 };
 ---
 
@@ -122,12 +122,12 @@ const testimonial = config.testimonial || {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Breadcrumb Navigation -->
-        <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs font-mono text-zinc-500">
-          <a href="/" class="hover:text-zinc-300 transition-colors">Home</a>
-          <span>/</span>
-          <a href="/#services" class="hover:text-zinc-300 transition-colors">Services</a>
-          <span>/</span>
-          <span class="text-zinc-300 font-medium truncate max-w-[200px] sm:max-w-none">{config.keyword}</span>
+        <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs font-mono text-zinc-400">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#services" class="hover:text-white transition-colors">Services</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-emerald-400 font-medium truncate max-w-[200px] sm:max-w-none">{config.keyword}</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -141,7 +141,7 @@ const testimonial = config.testimonial || {
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>Available for Q4/Q1 Projects · Top Rated (100% JSS) · UK / EU / US Overlap</span>
+              <span>Available for New Projects · Top Rated (100% JSS) · US / UK / EU Overlap</span>
             </div>
 
             <!-- Targeted Outcome H1 -->
@@ -211,7 +211,7 @@ const testimonial = config.testimonial || {
               <div class="grid grid-cols-2 gap-4 mb-6">
                 {benchmarkMetrics.map((m) => (
                   <div class="p-4 rounded-xl bg-zinc-950/70 border border-white/[0.05]">
-                    <div class="text-[11px] font-mono text-zinc-500 mb-1">{m.label}</div>
+                    <div class="text-[11px] font-mono text-zinc-400 mb-1">{m.label}</div>
                     <div class="text-xl sm:text-2xl font-extrabold text-white font-mono tracking-tight">{m.value}</div>
                     <div class="text-[10px] text-zinc-400 mt-1 leading-snug">{m.desc}</div>
                   </div>
@@ -383,7 +383,7 @@ const testimonial = config.testimonial || {
               </div>
 
               <div class="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                <span class="text-xs font-mono text-zinc-500">Deliverable standard: Production ready</span>
+                <span class="text-xs font-mono text-zinc-400">Deliverable standard: Production ready</span>
                 <a href="#contact" class="text-xs font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors">
                   <span>Inquire</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -397,6 +397,63 @@ const testimonial = config.testimonial || {
 
       </div>
     </section>
+
+    <!-- ════════════ 3B. TECHNICAL CHALLENGES & PRODUCTION STACK ════════════ -->
+    {(config.problems?.length > 0 || config.tech?.length > 0) && (
+      <section class="py-24 border-b border-white/[0.06] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-zinc-300 mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Problem → Architecture
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-[-0.03em]">
+                {config.problemsHeading}
+              </h2>
+            </div>
+            <p class="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
+              {config.problemsIntro}
+            </p>
+          </div>
+
+          {config.problems?.length > 0 && (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+              {config.problems.map((prob, idx) => (
+                <div class="p-6 rounded-2xl bg-[#111114]/90 border border-white/[0.08] hover:border-white/[0.16] transition-all">
+                  <div class="text-[11px] font-mono font-bold text-emerald-400 mb-2">
+                    0{idx + 1} // BOTTLENECK SOLVED
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-white mb-2">
+                    {prob.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                    {prob.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {config.tech?.length > 0 && (
+            <div class="p-6 sm:p-8 rounded-2xl bg-zinc-950/60 border border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="max-w-md">
+                <h3 class="text-base font-bold text-white mb-1">{config.techHeading}</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">{config.techIntro}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                {config.tech.map((t) => (
+                  <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono bg-[#111114] text-zinc-200 border border-white/[0.08]">
+                    <span class="w-1.5 h-1.5 rounded-full" style={`background-color: ${t.color}`} aria-hidden="true"></span>
+                    <span>{t.name}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
 
     <!-- ════════════ 4. RELEVANT PROOF & CASE STUDIES ════════════ -->
     <section id="case-studies" class="py-24 border-b border-white/[0.06] relative scroll-mt-20">
@@ -440,7 +497,7 @@ const testimonial = config.testimonial || {
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 p-4 rounded-xl bg-zinc-950/60 border border-white/[0.05]">
                   {study.impactMetrics.slice(0, 4).map((m) => (
                     <div>
-                      <div class="text-[10px] font-mono text-zinc-500">{m.label}</div>
+                      <div class="text-[10px] font-mono text-zinc-400">{m.label}</div>
                       <div class="text-sm sm:text-base font-bold text-white font-mono">{m.value}</div>
                     </div>
                   ))}
@@ -472,7 +529,7 @@ const testimonial = config.testimonial || {
                     href={study.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-xs font-mono text-zinc-500 hover:text-zinc-300 transition-colors"
+                    class="text-xs font-mono text-zinc-400 hover:text-white transition-colors"
                   >
                     {study.displayUrl} ↗
                   </a>
@@ -504,7 +561,44 @@ const testimonial = config.testimonial || {
       </div>
     </section>
 
-    <!-- ════════════ 5. COMPARISON TABLE: ME VS FREELANCERS VS AGENCIES ════════════ -->
+    <!-- ════════════ 5. DELIVERY PROCESS ════════════ -->
+    {config.process?.length > 0 && (
+      <section class="py-24 border-b border-white/[0.06] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mb-14">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400 mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Execution Workflow
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-[-0.03em] mb-4">
+              {config.processHeading}
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              {config.processIntro}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {config.process.map((step) => (
+              <div class="p-6 rounded-2xl bg-[#111114]/90 border border-white/[0.08] hover:border-white/[0.16] transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-mono font-bold text-emerald-400">Step {step.num}</span>
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]">
+                      {step.label}
+                    </span>
+                  </div>
+                  <h3 class="text-base font-bold text-white mb-2">{step.title}</h3>
+                  <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- ════════════ 5B. COMPARISON TABLE: ME VS FREELANCERS VS AGENCIES ════════════ -->
     <section class="py-24 border-b border-white/[0.06] relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -660,7 +754,10 @@ const testimonial = config.testimonial || {
     {(config.relatedServices.length > 0 || config.relatedReads.length > 0) && (
       <section class="py-20 border-b border-white/[0.06] bg-zinc-950/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.03em] mb-10">
+            Related Services & Technical Reading
+          </h2>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
             {config.relatedServices.length > 0 && (
               <div>
@@ -674,7 +771,7 @@ const testimonial = config.testimonial || {
                       class="p-4 rounded-xl bg-[#111114]/80 border border-white/[0.08] hover:border-emerald-500/30 hover:text-emerald-400 transition-all text-xs font-medium text-zinc-300 block"
                     >
                       <div class="font-bold text-white mb-1">{link.label}</div>
-                      {link.desc && <div class="text-[11px] text-zinc-500">{link.desc}</div>}
+                      {link.desc && <div class="text-[11px] text-zinc-400">{link.desc}</div>}
                     </a>
                   ))}
                 </div>
@@ -690,10 +787,10 @@ const testimonial = config.testimonial || {
                   {config.relatedReads.map((read) => (
                     <a
                       href={read.href}
-                      class="p-3 rounded-lg hover:bg-white/[0.03] text-xs font-mono text-zinc-400 hover:text-white transition-colors flex items-center justify-between"
+                      class="p-3 rounded-lg hover:bg-white/[0.03] text-xs font-mono text-zinc-300 hover:text-white transition-colors flex items-center justify-between gap-2"
                     >
                       <span class="truncate">→ {read.label}</span>
-                      <span class="text-zinc-600 text-[10px]">Read</span>
+                      <span class="text-zinc-400 text-[10px] flex-shrink-0">Read</span>
                     </a>
                   ))}
                 </div>

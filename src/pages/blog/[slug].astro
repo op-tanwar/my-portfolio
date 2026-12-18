@@ -59,7 +59,10 @@ const ogImageUrl =
       ? new URL(post.data.image.src, siteUrl).toString()
       : absoluteImageUrl(DEFAULT_OG_IMAGE, siteUrl);
 
-const pageTitle = `${post.data.title} | ${AUTHOR_NAME}`;
+const pageTitle =
+  post.data.title.length <= 42
+    ? `${post.data.title} | ${AUTHOR_NAME}`
+    : post.data.title;
 const published = formatDateISO(post.data.publishDate);
 const modified = formatDateISO(post.data.updatedDate || post.data.publishDate);
 
@@ -78,13 +81,13 @@ const articleSchema = buildBlogPostingSchema({
 });
 
 const breadcrumbSchema = buildBreadcrumbSchema([
-  { name: "Home", url: siteUrl },
+  { name: "Home", url: `${siteUrl}/` },
   { name: "Blog", url: `${siteUrl}/blog` },
   { name: post.data.category, url: `${siteUrl}/blog/category/${slugify(post.data.category)}` },
   { name: post.data.title, url: canonical },
 ]);
 
-// Determine contextual call to action matching topic
+// Determine contextual call to action matching topic -> connects every post to both a hiring page & a case study
 const catLower = (post.data.category || "").toLowerCase();
 const tagsStr = (post.data.tags || []).join(" ").toLowerCase();
 const titleLower = post.data.title.toLowerCase();
@@ -92,38 +95,92 @@ const titleLower = post.data.title.toLowerCase();
 let contextualService = {
   title: "Hire a Senior Next.js & React Engineer",
   desc: "Looking to ship scalable React/Next.js architectures, real-time dashboards, or resolve technical debt with zero bloat?",
-  ctaText: "Discuss Next.js Project",
+  ctaText: "Hire Next.js Developer",
   ctaHref: "/hire-nextjs-developer",
   caseStudyTitle: "Explore Urban Nursery Case Study",
   caseStudyHref: "/work/urban-nursery",
 };
 
-if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includes("astro") || titleLower.includes("wordpress")) {
+if (catLower.includes("cms") || tagsStr.includes("sanity") || titleLower.includes("sanity")) {
   contextualService = {
-    title: "Hire a Senior Astro.js Developer",
-    desc: "Planning a WordPress-to-Astro migration or need a sub-second, SEO-dominant content site with Sanity CMS?",
-    ctaText: "Hire Astro Developer",
-    ctaHref: "/hire-astro-developer",
-    caseStudyTitle: "Explore Boutee Case Study (99/100 CWV)",
+    title: "Hire an Astro & Sanity CMS Developer",
+    desc: "Need editor-friendly Sanity Studio v3 schemas, GROQ pipelines, and sub-second Astro or Next.js delivery?",
+    ctaText: "Hire Sanity CMS Developer",
+    ctaHref: "/hire-sanity-developer",
+    caseStudyTitle: "Explore Boutee UK Case Study (98–100 CWV)",
     caseStudyHref: "/work/boutee",
   };
-} else if (catLower.includes("commerce") || tagsStr.includes("commerce") || tagsStr.includes("marketplace") || titleLower.includes("vendor") || titleLower.includes("cart")) {
+} else if (titleLower.includes("wordpress") || tagsStr.includes("wordpress") || titleLower.includes("squarespace")) {
+  contextualService = {
+    title: "SEO-Safe WordPress to Astro Migration",
+    desc: "Ready to eliminate plugin bloat and slow mobile loads while preserving rankings with 301 redirect maps and HTML-first speed?",
+    ctaText: "Plan WordPress to Astro Migration",
+    ctaHref: "/wordpress-to-astro-migration",
+    caseStudyTitle: "Explore Boutee UK Case Study (98–100 CWV)",
+    caseStudyHref: "/work/boutee",
+  };
+} else if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includes("astro")) {
+  contextualService = {
+    title: "Hire a Senior Astro.js Developer",
+    desc: "Building a sub-second marketing site or content platform with zero-JS islands, Tailwind CSS, and Sanity CMS?",
+    ctaText: "Hire Astro Developer",
+    ctaHref: "/hire-astro-developer",
+    caseStudyTitle: "Explore Boutee UK Case Study (98–100 CWV)",
+    caseStudyHref: "/work/boutee",
+  };
+} else if (catLower.includes("commerce") || tagsStr.includes("commerce") || tagsStr.includes("marketplace") || titleLower.includes("vendor") || titleLower.includes("shopify") || titleLower.includes("stripe")) {
   contextualService = {
     title: "Custom E-Commerce & Marketplace Architecture",
-    desc: "Building a high-concurrency multi-vendor marketplace, spatial delivery platform, or Stripe/Razorpay payment engine?",
-    ctaText: "Discuss Custom E-Commerce",
+    desc: "Building a high-concurrency multi-vendor marketplace, custom storefront, or Stripe/Razorpay payment engine?",
+    ctaText: "Hire Custom E-Commerce Developer",
     ctaHref: "/custom-ecommerce-developer",
     caseStudyTitle: "Explore Urban Nursery Case Study",
     caseStudyHref: "/work/urban-nursery",
   };
-} else if (tagsStr.includes("performance") || catLower.includes("performance") || tagsStr.includes("vitals")) {
+} else if (catLower.includes("design") || catLower.includes("tailwind") || catLower.includes("css") || tagsStr.includes("figma") || titleLower.includes("figma")) {
   contextualService = {
-    title: "Core Web Vitals & Performance Audits",
-    desc: "Struggling with failing mobile CWV, sluggish LCP, or layout shifts on high-intent conversion routes?",
-    ctaText: "Request Performance Audit",
+    title: "Figma-to-Code & Design System Engineering",
+    desc: "Need pixel-faithful Tailwind CSS implementation, design token architecture, and WCAG AA accessibility?",
+    ctaText: "Hire Figma to Code Developer",
+    ctaHref: "/figma-to-code-developer",
+    caseStudyTitle: "Explore Boutee UK Case Study",
+    caseStudyHref: "/work/boutee",
+  };
+} else if (tagsStr.includes("performance") || catLower.includes("performance") || tagsStr.includes("core-web-vitals") || catLower.includes("seo") || titleLower.includes("speed")) {
+  contextualService = {
+    title: "Core Web Vitals & Technical SEO Audits",
+    desc: "Struggling with failing mobile CWV, sluggish LCP/INP, or layout shifts on high-intent conversion routes?",
+    ctaText: "Explore Performance Optimization",
     ctaHref: "/website-performance-optimization",
-    caseStudyTitle: "Explore Performance Work",
-    caseStudyHref: "/work",
+    caseStudyTitle: "Explore SchoolDekho SEO Case Study",
+    caseStudyHref: "/work/schooldekho",
+  };
+} else if (catLower.includes("react") || tagsStr.includes("websockets") || tagsStr.includes("typescript") || titleLower.includes("react")) {
+  contextualService = {
+    title: "Hire a React & TypeScript Frontend Developer",
+    desc: "Building complex dashboards, real-time WebSocket interfaces, or modular React component systems?",
+    ctaText: "Hire React & TypeScript Developer",
+    ctaHref: "/hire-react-developer",
+    caseStudyTitle: "Explore GoQuant 60 FPS Case Study",
+    caseStudyHref: "/work/goquant-orderbook",
+  };
+} else if (tagsStr.includes("agencies") || titleLower.includes("agenc")) {
+  contextualService = {
+    title: "White-Label Frontend Partner for Agencies",
+    desc: "Need reliable Astro, Next.js, and Figma-to-code capacity behind your client relationships?",
+    ctaText: "Explore Agency Partnership",
+    ctaHref: "/frontend-developer-for-agencies",
+    caseStudyTitle: "Explore Boutee UK Case Study",
+    caseStudyHref: "/work/boutee",
+  };
+} else if (tagsStr.includes("startup") || tagsStr.includes("saas") || catLower.includes("business")) {
+  contextualService = {
+    title: "Full-Stack Web Developer for Startups",
+    desc: "Shipping an investor-ready MVP or scaling your product UI in React, Next.js, and TypeScript?",
+    ctaText: "Hire Startup Web Developer",
+    ctaHref: "/frontend-developer-for-startups",
+    caseStudyTitle: "Explore Urban Nursery Case Study",
+    caseStudyHref: "/work/urban-nursery",
   };
 }
 ---
@@ -150,12 +207,12 @@ if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includ
       <!-- ════════════ 1. BREADCRUMBS & ARTICLE HEADER ════════════ -->
       <header class="max-w-4xl mx-auto mb-12 sm:mb-16">
         <!-- Breadcrumbs -->
-        <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-500">
-          <a href="/" class="hover:text-zinc-300 transition-colors">Home</a>
-          <span>/</span>
-          <a href="/blog" class="hover:text-zinc-300 transition-colors">Blog</a>
-          <span>/</span>
-          <a href={`/blog/category/${slugify(post.data.category)}`} class="hover:text-zinc-300 transition-colors capitalize">
+        <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-400">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+          <span aria-hidden="true">/</span>
+          <a href={`/blog/category/${slugify(post.data.category)}`} class="hover:text-white transition-colors capitalize">
             {post.data.category}
           </a>
         </nav>
@@ -168,15 +225,15 @@ if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includ
           >
             {post.data.category}
           </a>
-          <span class="text-xs font-mono text-zinc-500">{readTime}</span>
-          <span class="text-zinc-600">·</span>
+          <span class="text-xs font-mono text-zinc-400">{readTime}</span>
+          <span class="text-zinc-500" aria-hidden="true">·</span>
           <time datetime={post.data.publishDate.toISOString()} class="text-xs font-mono text-zinc-400">
             {formatDate(post.data.publishDate)}
           </time>
           {post.data.updatedDate && (
             <>
-              <span class="text-zinc-600">·</span>
-              <span class="text-xs font-mono text-zinc-500">
+              <span class="text-zinc-500" aria-hidden="true">·</span>
+              <span class="text-xs font-mono text-zinc-400">
                 Updated {formatDate(post.data.updatedDate)}
               </span>
             </>
@@ -209,7 +266,7 @@ if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includ
             </div>
             <div>
               <div class="font-bold text-white">{AUTHOR_NAME}</div>
-              <div class="text-zinc-500 text-[11px]">Senior Frontend & Full-Stack Engineer · Top Rated Upwork</div>
+              <div class="text-zinc-400 text-[11px]">Senior Frontend & Full-Stack Engineer · Top Rated Upwork</div>
             </div>
           </div>
 
@@ -256,9 +313,9 @@ if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includ
               Implementation & Consulting
             </div>
 
-            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
               {contextualService.title}
-            </h3>
+            </h2>
 
             <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
               {contextualService.desc}
@@ -292,7 +349,7 @@ if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includ
 
             <div class="flex-1">
               <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
-                <h4 class="text-base font-bold text-white">Written by {AUTHOR_NAME}</h4>
+                <h3 class="text-base font-bold text-white">Written by {AUTHOR_NAME}</h3>
                 <span class="text-xs font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
                   Top Rated on Upwork (100% JSS)
                 </span>
@@ -345,9 +402,9 @@ if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includ
               <span class="text-xs font-mono font-medium text-emerald-400">Available for Sprints</span>
             </div>
 
-            <h4 class="text-base font-bold text-white mb-2 leading-snug">
+            <p class="text-base font-bold text-white mb-2 leading-snug">
               Building with Astro, Next.js, or launching a marketplace?
-            </h4>
+            </p>
 
             <p class="text-xs text-zinc-400 leading-relaxed mb-5">
               Direct principal engineer. 40 hrs/week dedicated availability with full UK, European (CET/GMT), and US East Coast (EST) working overlap.
@@ -363,7 +420,7 @@ if (catLower.includes("astro") || tagsStr.includes("astro") || titleLower.includ
               </svg>
             </a>
 
-            <div class="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-zinc-500">
+            <div class="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-zinc-400">
               <span>&lt;0.8s LCP Guarantee</span>
               <span>NDA Ready</span>
             </div>

@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const frontendDeveloperForStartups: ServiceLandingConfig = {
   slug: "frontend-developer-for-startups",
   keyword: "Frontend Developer for Startups",
-  title: "Frontend Developer for Startups | MVP to Production UI | Omprakash Tanwar",
+  title: "Full-Stack Web Developer for Startups | Omprakash Tanwar",
   description:
-    "Frontend developer for startups who need investor-ready UI, fast iteration, and a stack that survives Series A. React, Next.js, and Astro delivery for founders in the US, UK, and EU — remote worldwide.",
+    "Full-stack & frontend developer for startups shipping investor-ready MVPs and Series A web apps. React, Next.js & Astro delivery for US, UK & EU founders.",
   tags: [
     "Frontend Developer for Startups",
     "Startup Frontend Developer",
@@ -151,12 +151,13 @@ export const frontendDeveloperForStartups: ServiceLandingConfig = {
       metric: "1000+ schools",
     },
     {
-      title: "YummyGummies",
-      type: "D2C Ecommerce",
-      desc: "Next.js storefront built for conversion and sub-1s LCP — the kind of polished buyer experience early D2C brands need before they scale ad spend.",
-      tags: ["Next.js", "Stripe", "LCP", "ISR"],
+      title: "Urban Nursery",
+      type: "Multi-Vendor Commerce MVP",
+      desc: "Next.js 15 marketplace built for conversion and sub-0.8s LCP — geospatial search, Redis cart caching, and split payouts engineered from MVP to scale.",
+      tags: ["Next.js", "Redis", "MongoDB", "LCP <0.8s"],
       accent: "#ff006e",
-      metric: "LCP <1s",
+      href: "/work/urban-nursery",
+      metric: "LCP <0.8s",
     },
   ],
   faqs: [

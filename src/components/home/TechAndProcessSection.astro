@@ -199,7 +199,7 @@ const workflowCards = [
 
               <!-- Headings -->
               <div class="common-heading-div">
-                <div class="text-xs font-mono uppercase tracking-wider text-white/50 mb-1">
+                <div class="text-xs font-mono uppercase tracking-wider text-white/65 mb-1">
                   {techStackCards[0].badge}
                 </div>
                 <div class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -337,7 +337,7 @@ const workflowCards = [
 
               <!-- Headings -->
               <div class="common-heading-div">
-                <div class="text-xs font-mono uppercase tracking-wider text-white/50 mb-1">
+                <div class="text-xs font-mono uppercase tracking-wider text-white/65 mb-1">
                   {techStackCards[2].badge}
                 </div>
                 <div class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -608,9 +608,10 @@ const workflowCards = [
 <!-- ════════════ BLIEX SCROLL ANIMATION & TOGGLE SCRIPT ════════════ -->
 <script is:inline>
   (function () {
-    // 1. Entrance reveal for Heading [data-scroll-01] and Toggle [data-scroll-02]
-    const scroll01 = document.querySelector('[data-scroll-01]');
-    const scroll02 = document.querySelector('[data-scroll-02]');
+    // 1. Entrance reveal for Heading [data-scroll-01] and Toggle [data-scroll-02] scoped to #process
+    const processSection = document.getElementById('process');
+    const scroll01 = processSection?.querySelector('[data-scroll-01]');
+    const scroll02 = processSection?.querySelector('[data-scroll-02]');
 
     if (scroll01) {
       scroll01.style.opacity = '0';
@@ -639,7 +640,7 @@ const workflowCards = [
       });
     }, { threshold: 0.15 });
 
-    const headerWrapper = document.querySelector('.common-heading-main-wrapper');
+    const headerWrapper = processSection?.querySelector('.common-heading-main-wrapper');
     if (headerWrapper) headerObserver.observe(headerWrapper);
 
     // 2. Interactive Toggle Switcher (Stack vs 4-Step Process)

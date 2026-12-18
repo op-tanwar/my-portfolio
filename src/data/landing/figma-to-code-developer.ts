@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const figmaToCodeDeveloper: ServiceLandingConfig = {
   slug: "figma-to-code-developer",
   keyword: "Figma to Code Developer",
-  title: "Figma to Code Developer | Pixel-Faithful Frontend | Omprakash Tanwar",
+  title: "Figma to Code Frontend Developer | Omprakash Tanwar",
   description:
-    "Hire a Figma to code developer for pixel-faithful React, Next.js, and Astro implementation. Design tokens, responsive fidelity, and production-ready UI without endless revision loops.",
+    "Hire a Figma to code developer for pixel-faithful React, Next.js & Astro builds. Clean Tailwind tokens, responsive QA & 98+ Lighthouse for global clients.",
   tags: [
     "Figma to Code Developer",
     "Figma to React",

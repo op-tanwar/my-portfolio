@@ -21,6 +21,6 @@ export const GET: APIRoute = async (context) => {
       author: AUTHOR_NAME,
       customData: `<guid isPermaLink="true">${site}/blog/${post.id}</guid>`,
     })),
-    customData: `<language>en-us</language><lastBuildDate>${formatDateISO(new Date())}</lastBuildDate>`,
+    customData: `<language>en</language><lastBuildDate>${formatDateISO(new Date())}</lastBuildDate>`,
   });
 };

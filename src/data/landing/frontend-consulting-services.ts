@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const frontendConsultingServices: ServiceLandingConfig = {
   slug: "frontend-consulting-services",
   keyword: "Frontend Consulting Services",
-  title: "Frontend Consulting Services | Audits, Architecture & Stack Advice | Omprakash Tanwar",
+  title: "Frontend Architecture Consulting | Omprakash Tanwar",
   description:
-    "Frontend consulting services for founders and product leads — stack selection, architecture reviews, performance audits, and build-vs-buy guidance. Expert advice before you commit to a full build or hire the wrong framework.",
+    "Senior frontend consulting for founders & CTOs — framework selection, Astro vs Next.js audits, code reviews & CWV roadmaps for US, UK & EU teams.",
   tags: [
     "Frontend Consulting Services",
     "Frontend Architecture Consultant",

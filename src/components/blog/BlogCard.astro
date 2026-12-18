@@ -46,7 +46,7 @@ const readTime = getPostReadingTime(post);
       <span class="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
         {post.data.category}
       </span>
-      <span class="text-xs font-mono text-zinc-500">
+      <span class="text-xs font-mono text-zinc-400">
         {readTime}
       </span>
     </div>
@@ -76,7 +76,7 @@ const readTime = getPostReadingTime(post);
 
     <!-- Footer: Date + Read Link -->
     <div class="flex items-center justify-between pt-3 border-t border-white/[0.04] text-xs">
-      <time datetime={post.data.publishDate.toISOString()} class="font-mono text-zinc-500 text-[11px]">
+      <time datetime={post.data.publishDate.toISOString()} class="font-mono text-zinc-400 text-[11px]">
         {formatDate(post.data.publishDate)}
       </time>
       <span class="font-medium text-zinc-300 group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">

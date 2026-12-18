@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const headlessCmsDevelopment: ServiceLandingConfig = {
   slug: "headless-cms-development",
   keyword: "Headless CMS Development",
-  title: "Headless CMS Development | Sanity, Astro & Content Workflows | Omprakash Tanwar",
+  title: "Headless CMS & Sanity Development | Omprakash Tanwar",
   description:
-    "Headless CMS development for marketing teams and product sites — Sanity schemas, Astro frontends, preview workflows, and editor-friendly content models. Remote delivery for US, UK, and EU organizations.",
+    "Headless CMS development with Sanity, Astro & Next.js. Editor-friendly schemas, live previews & sub-second SEO speed for US, UK & EU marketing teams.",
   tags: [
     "Headless CMS Development",
     "Headless CMS Developer",

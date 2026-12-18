@@ -2,9 +2,9 @@ import { SITE_URL, getSiteUrl } from "./site";
 
 export { SITE_URL, getSiteUrl };
 
-export const SITE_NAME = "Omprakash Portfolio";
+export const SITE_NAME = "Omprakash Tanwar";
 export const AUTHOR_NAME = "Omprakash Tanwar";
-export const AUTHOR_JOB_TITLE = "Frontend Developer";
+export const AUTHOR_JOB_TITLE = "Full-Stack & Frontend Developer";
 export const DEFAULT_OG_IMAGE = "/og-image.png";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
@@ -18,24 +18,25 @@ export const AREA_SERVED = [
   { "@type": "Country", name: "Netherlands" },
   { "@type": "Country", name: "Australia" },
   { "@type": "Place", name: "Europe" },
+  { "@type": "Place", name: "Worldwide" },
 ];
 
 export const KNOWS_ABOUT = [
-  "Astro Development",
-  "Next.js Development",
-  "React Development",
-  "TypeScript Development",
-  "Tailwind CSS",
+  "Astro",
+  "Next.js",
+  "React",
+  "TypeScript",
   "Sanity CMS",
-  "Headless CMS",
-  "Frontend Development",
-  "Website Performance Optimization",
+  "Tailwind CSS",
+  "Node.js",
+  "PostgreSQL",
+  "MongoDB",
+  "Redis",
   "Core Web Vitals",
-  "White Label Frontend",
+  "Custom E-Commerce",
+  "Headless CMS",
+  "Technical SEO",
   "Figma to Code",
-  "Website Maintenance",
-  "Website Redesign",
-  "WordPress Migration",
 ];
 
 export const SAME_AS = [
@@ -43,6 +44,7 @@ export const SAME_AS = [
   "https://www.fiverr.com/optanwar1",
   "https://github.com/optanwar",
   "https://www.linkedin.com/in/optanwar/",
+  "https://x.com/optanwardev",
 ];
 
 export const SERVICE_OFFERINGS = [
@@ -52,6 +54,7 @@ export const SERVICE_OFFERINGS = [
   { name: "TypeScript Development", url: "/hire-typescript-developer" },
   { name: "Tailwind CSS Development", url: "/hire-tailwind-css-developer" },
   { name: "Sanity CMS Development", url: "/hire-sanity-developer" },
+  { name: "Custom E-Commerce Development", url: "/custom-ecommerce-developer" },
   { name: "Figma to Code", url: "/figma-to-code-developer" },
   { name: "Headless CMS Development", url: "/headless-cms-development" },
   {
@@ -73,6 +76,7 @@ export const SERVICE_OFFERINGS = [
   { name: "Frontend for SaaS", url: "/frontend-developer-for-saas" },
   { name: "Frontend for Startups", url: "/frontend-developer-for-startups" },
   { name: "Website Redesign", url: "/website-redesign-services" },
+  { name: "Website Redesign or New Website", url: "/website-redesign-or-new-site" },
   {
     name: "WordPress to Astro Migration",
     url: "/wordpress-to-astro-migration",
@@ -113,6 +117,8 @@ export function buildPersonSchema(siteUrl: string = SITE_URL) {
     name: AUTHOR_NAME,
     url: siteUrl,
     jobTitle: AUTHOR_JOB_TITLE,
+    description:
+      "Top-Rated freelance Full-Stack & Frontend Developer specializing in Astro, Next.js, React, TypeScript, Sanity CMS, and custom eCommerce for US, UK, and European clients.",
     image: absoluteImageUrl(DEFAULT_OG_IMAGE, siteUrl),
     sameAs: SAME_AS,
     knowsAbout: KNOWS_ABOUT,
@@ -354,10 +360,12 @@ export function buildServiceSchema(options: {
   const siteUrl = options.siteUrl ?? SITE_URL;
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Service",
+    "@id": `${options.url}#service`,
     name: options.name,
     description: options.description,
     url: options.url,
+    serviceType: options.serviceType,
     provider: {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
@@ -366,7 +374,68 @@ export function buildServiceSchema(options: {
       jobTitle: AUTHOR_JOB_TITLE,
     },
     areaServed: AREA_SERVED,
-    serviceType: options.serviceType,
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${siteUrl}/#contact`,
+      availableLanguage: ["English"],
+    },
+  };
+}
+
+export function buildCaseStudySchema(options: {
+  siteUrl?: string;
+  url: string;
+  headline: string;
+  description: string;
+  about: string;
+  keywords: string[];
+  datePublished: string;
+  dateModified: string;
+  image?: string;
+}) {
+  const siteUrl = options.siteUrl ?? SITE_URL;
+  const imageUrl = options.image
+    ? absoluteImageUrl(options.image, siteUrl)
+    : absoluteImageUrl(DEFAULT_OG_IMAGE, siteUrl);
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": `${options.url}#article`,
+    headline: options.headline,
+    description: options.description,
+    url: options.url,
+    image: {
+      "@type": "ImageObject",
+      url: imageUrl,
+      width: OG_IMAGE_WIDTH,
+      height: OG_IMAGE_HEIGHT,
+    },
+    datePublished: options.datePublished,
+    dateModified: options.dateModified,
+    inLanguage: "en",
+    author: {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: AUTHOR_NAME,
+      url: siteUrl,
+      jobTitle: AUTHOR_JOB_TITLE,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: AUTHOR_NAME,
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteImageUrl(DEFAULT_OG_IMAGE, siteUrl),
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": options.url,
+    },
+    about: options.about,
+    keywords: options.keywords.join(", "),
   };
 }
 

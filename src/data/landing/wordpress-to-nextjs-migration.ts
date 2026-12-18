@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const wordpressToNextjsMigration: ServiceLandingConfig = {
   slug: "wordpress-to-nextjs-migration",
   keyword: "WordPress to Next.js Migration",
-  title: "WordPress to Next.js Migration | App-Ready Modern Frontend | Omprakash Tanwar",
+  title: "WordPress to Next.js Migration Dev | Omprakash Tanwar",
   description:
-    "WordPress to Next.js migration for businesses that need marketing pages plus authenticated app features. App Router, headless CMS, and SEO-safe redirects for US, UK, and EU teams — remote worldwide.",
+    "Migrate WordPress to Next.js App Router with SEO-safe 301 redirects, headless CMS & authenticated app capabilities for US, UK & EU product teams.",
   tags: [
     "WordPress to Next.js Migration",
     "Migrate WordPress to Next.js",
@@ -143,12 +143,13 @@ export const wordpressToNextjsMigration: ServiceLandingConfig = {
   proofIntro: "Shipped React/Next projects showing the destination quality.",
   proof: [
     {
-      title: "YummyGummies",
-      type: "Next.js Ecommerce",
-      desc: "Next.js storefront with SSR/ISR, Stripe checkout, and sub-1s LCP — the performance and commerce patterns many WordPress shops aspire to after migration.",
-      tags: ["Next.js", "Stripe", "ISR", "LCP"],
+      title: "Urban Nursery",
+      type: "Next.js Multi-Vendor Marketplace",
+      desc: "Next.js 15 App Router storefront with Redis caching, Razorpay payouts, and sub-0.8s LCP — the commerce and app scale modern businesses move to beyond WordPress.",
+      tags: ["Next.js 15", "Redis", "MongoDB", "LCP <0.8s"],
       accent: "#0070f3",
-      metric: "LCP <1s",
+      href: "/work/urban-nursery",
+      metric: "LCP <0.8s",
     },
     {
       title: "SchoolDekho",

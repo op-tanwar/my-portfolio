@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const wordpressToAstroMigration: ServiceLandingConfig = {
   slug: "wordpress-to-astro-migration",
   keyword: "WordPress to Astro Migration",
-  title: "WordPress to Astro Migration | Fast, SEO-Safe Rebuild | Omprakash Tanwar",
+  title: "WordPress to Astro Migration Expert | Omprakash Tanwar",
   description:
-    "WordPress to Astro migration for content sites that need speed, simpler hosting, and SEO preserved. Headless CMS options, redirect maps, and HTML-first delivery for US, UK, and EU businesses.",
+    "SEO-safe WordPress to Astro migration with 301 redirect maps, Sanity CMS workflows & sub-second HTML-first speed for US, UK & European businesses.",
   tags: [
     "WordPress to Astro Migration",
     "Migrate WordPress to Astro",

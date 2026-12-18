@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const hireAstroDeveloper: ServiceLandingConfig = {
   slug: "hire-astro-developer",
   keyword: "Hire Astro Developer",
-  title: "Hire Astro Developer | Fast Content Sites & SEO | Omprakash Tanwar",
+  title: "Hire Astro & Sanity CMS Developer | Omprakash Tanwar",
   description:
-    "Hire an Astro developer for sub-second marketing sites, editorial content platforms, and Sanity CMS integrations. Zero-JS islands, 99/100 Lighthouse scores, Core Web Vitals guarantees, and full UK, EU, and US timezone overlap.",
+    "Hire a senior Astro developer for sub-second marketing sites and Sanity CMS workflows. Zero-JS islands, 99/100 Lighthouse & global US/UK/EU remote overlap.",
   tags: [
     "Hire Astro Developer",
     "Hire Astro.js Developer",
@@ -85,7 +85,7 @@ export const hireAstroDeveloper: ServiceLandingConfig = {
     },
     {
       title: "Failing Google Core Web Vitals on mobile",
-      desc: "Astro ships 0 KB of client JavaScript by default, achieving &lt;0.8s LCP and 0.00 CLS even on low-tier mobile connections.",
+      desc: "Astro ships 0 KB of client JavaScript by default, achieving <0.8s LCP and 0.00 CLS even on low-tier mobile connections.",
     },
   ],
   processHeading: "How Astro projects run with me",
@@ -137,7 +137,7 @@ export const hireAstroDeveloper: ServiceLandingConfig = {
   reasons: [
     "I recommend Astro when it fits — and Next.js when your product requires an authenticated web app.",
     "Shipped Boutee.co.uk — a bespoke UK jewellery marketplace on Astro + Sanity with 99/100 Lighthouse performance.",
-    "Engineered SchoolDekho — a high-performance directory with 150k+ dynamic pages built for Core Web Vitals.",
+    "Engineered SchoolDekho — a fast educational discovery directory indexing 1,000+ schools with sub-350ms search and Top 3 Google rankings.",
     "Full CET / GMT / EST working overlap with direct Slack/Linear communication and daily Loom video walkthroughs.",
     "Top Rated Freelancer on Upwork with 100% Job Success Score and verified European client reviews.",
     "You own 100% of the repository, content schemas, and deployment pipelines with zero agency lock-in.",
@@ -157,11 +157,11 @@ export const hireAstroDeveloper: ServiceLandingConfig = {
     {
       title: "SchoolDekho Directory",
       type: "High-Traffic Discovery Platform",
-      desc: "Fast dynamic directory platform with 150,000+ indexed pages, high-concurrency search filtering, and sub-second page loads.",
-      tags: ["Astro", "React", "Algolia", "Tailwind CSS"],
+      desc: "Programmatic SEO directory platform indexing 1,000+ schools with compound MongoDB indexing, multi-faceted search, and Top 3 Google rankings.",
+      tags: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
       accent: "#10B981",
       href: "/work/schooldekho",
-      metric: "<0.8s LCP · 150k+ Pages",
+      metric: "<350ms Search · Top 3 SEO",
     },
   ],
   faqs: [
@@ -215,7 +215,7 @@ export const hireAstroDeveloper: ServiceLandingConfig = {
   ],
   relatedReads: [
     { href: "/work/boutee", label: "Boutee Case Study: Astro + Sanity UK Marketplace" },
-    { href: "/work/schooldekho", label: "SchoolDekho Case Study: 150k+ Dynamic Pages" },
+    { href: "/work/schooldekho", label: "SchoolDekho Case Study: 1,000+ Schools & Top 3 SEO" },
     { href: "/blog/why-astro-is-my-first-choice-content-websites", label: "Why Astro Is My First Choice for Content Websites" },
     { href: "/blog/sanity-cms-astro-content-workflow", label: "Sanity CMS + Astro: A Production Content Workflow" },
     { href: "/blog/migrating-wordpress-to-astro-without-losing-seo", label: "Migrating WordPress to Astro Without Losing SEO" },
@@ -233,11 +233,11 @@ export const hireAstroDeveloper: ServiceLandingConfig = {
   ],
   testimonial: {
     quote:
-      "Omprakash was an exceptional partner on our bespoke UK jewellery marketplace. He architected our Astro and Sanity CMS setup to perfection, delivering 99/100 Lighthouse scores and seamless editorial workflows for our team. Flawless communication and technical excellence.",
-    author: "James Thorne",
-    role: "Founder & Creative Director",
-    company: "Boutee London",
+      "From the outset, Omprakash was excellent—highly responsive, quick to deliver, and the quality of his code exceeded my expectations. What began as a small request evolved into Omprakash building around 95% of the entire site.",
+    author: "Billy W.",
+    role: "Founder & Director",
+    company: "Boutee",
     location: "United Kingdom",
-    metric: "99/100 Lighthouse · 5.0★ Upwork Review",
+    metric: "98–100 Lighthouse · 5.0★ Upwork Review",
   },
 };

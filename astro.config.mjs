@@ -5,28 +5,32 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://optanwar.vercel.app",
+  trailingSlash: "never",
+  build: {
+    format: "file",
+  },
   integrations: [
     sitemap({
-      // Paginated archives are noindex; keep sitemap focused on indexable URLs.
-      filter: (page) => !page.includes("/page/"),
+      // Paginated archives and 404 are noindex; keep sitemap focused on indexable URLs.
+      filter: (page) => !page.includes("/page/") && !page.endsWith("/404") && !page.endsWith("/404/"),
       serialize(item) {
-        const url = item.url;
-        if (url.endsWith("/") || url.match(/\/optanwar\.vercel\.app\/?$/)) {
+        const pathname = new URL(item.url).pathname.replace(/\/+$/, "") || "/";
+        if (pathname === "/") {
           return { ...item, changefreq: "weekly", priority: 1.0 };
         }
-        if (url.includes("/work/") || url.endsWith("/work")) {
+        if (pathname === "/work" || pathname.startsWith("/work/")) {
           return { ...item, changefreq: "weekly", priority: 0.95 };
         }
-        if (url.includes("/blog/") && !url.includes("/category/") && !url.includes("/tag/")) {
-          return { ...item, changefreq: "monthly", priority: 0.8 };
-        }
-        if (url.includes("/blog/category/") || url.includes("/blog/tag/")) {
-          return { ...item, changefreq: "weekly", priority: 0.6 };
-        }
-        if (url.endsWith("/blog")) {
+        if (pathname === "/blog") {
           return { ...item, changefreq: "daily", priority: 0.9 };
         }
-        // Service landing pages
+        if (pathname.startsWith("/blog/category/") || pathname.startsWith("/blog/tag/")) {
+          return { ...item, changefreq: "weekly", priority: 0.6 };
+        }
+        if (pathname.startsWith("/blog/")) {
+          return { ...item, changefreq: "monthly", priority: 0.8 };
+        }
+        // Service / hiring landing pages
         return { ...item, changefreq: "monthly", priority: 0.85 };
       },
     }),

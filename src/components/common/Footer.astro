@@ -17,10 +17,12 @@ const serviceLinks = [
   { label: "Hire Next.js Developer", href: "/hire-nextjs-developer" },
   { label: "Hire React Developer", href: "/hire-react-developer" },
   { label: "Custom E-Commerce", href: "/custom-ecommerce-developer" },
+  { label: "Hire Sanity Developer", href: "/hire-sanity-developer" },
   { label: "Figma to Code", href: "/figma-to-code-developer" },
 ];
 
 const workLinks = [
+  { label: "All Case Studies", href: "/work" },
   { label: "Urban Nursery", href: "/work/urban-nursery" },
   { label: "Boutee UK", href: "/work/boutee" },
   { label: "GoQuant Orderbook", href: "/work/goquant-orderbook" },
@@ -29,9 +31,11 @@ const workLinks = [
 
 const resourceLinks = [
   { label: "Engineering Blog", href: "/blog" },
+  { label: "For Startups", href: "/frontend-developer-for-startups" },
+  { label: "WP to Astro Migration", href: "/wordpress-to-astro-migration" },
+  { label: "CWV Optimization", href: "/website-performance-optimization" },
   { label: "4-Step Process", href: "/#process" },
-  { label: "Client Reviews", href: "/#testimonials" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact", href: "/#contact" },
 ];
 ---
 
@@ -50,27 +54,27 @@ const resourceLinks = [
       <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 lg:gap-12">
         <div class="max-w-xl">
           <h2 class="text-3xl sm:text-4xl lg:text-[54px] font-normal leading-[1.14] text-white tracking-tight">
-            Start building AI-powered & high-performance commerce
+            Ship sub-second web apps & high-converting commerce
           </h2>
         </div>
 
         <div class="max-w-md flex flex-col gap-6">
           <p class="text-white/80 text-base leading-relaxed">
-            Give your customers instant answers, sub-second page loads, and
-            seamless checkout flows — engineered by an elite frontend architect.
+            Give your users instant page loads, clean TypeScript architecture, and
+            98–100 Lighthouse performance — built for US, UK & European teams.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <a
               href="/#contact"
               class="px-8 py-3.5 rounded-full font-semibold text-sm bg-[#de3000] hover:bg-[#ff3b00] text-white transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(222,48,0,0.4)] tracking-[0.2px]"
             >
-              Start for free
+              Start a Project
             </a>
             <a
-              href="/#projects"
+              href="/work"
               class="px-8 py-3.5 rounded-full font-semibold text-sm bg-white text-black hover:bg-zinc-200 transition-all duration-300 hover:scale-105 tracking-[0.2px]"
             >
-              Book a demo
+              View Case Studies
             </a>
           </div>
         </div>
@@ -199,17 +203,17 @@ const resourceLinks = [
       </div>
 
       <!-- RIGHT 3-COLUMN EDITORIAL LINKS GRID (.footer-detail-div) -->
-      <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 w-full lg:w-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 sm:gap-12 lg:gap-14 w-full lg:w-auto">
         <!-- SERVICES COLUMN -->
         <div>
-          <div class="text-sm text-white/50 font-medium uppercase tracking-wider mb-5">
+          <div class="text-sm text-white/65 font-medium uppercase tracking-wider mb-5">
             Services
           </div>
           <div class="flex flex-col gap-2">
             {serviceLinks.map((link) => (
               <a
                 href={link.href}
-                class="text-xl sm:text-2xl font-normal text-white hover:text-[#de3000] transition-colors py-1 block"
+                class="text-lg sm:text-xl font-normal text-white hover:text-[#de3000] transition-colors py-1 block"
               >
                 {link.label}
               </a>
@@ -219,14 +223,14 @@ const resourceLinks = [
 
         <!-- WORK / CASE STUDIES COLUMN -->
         <div>
-          <div class="text-sm text-white/50 font-medium uppercase tracking-wider mb-5">
+          <div class="text-sm text-white/65 font-medium uppercase tracking-wider mb-5">
             Case Studies
           </div>
           <div class="flex flex-col gap-2">
             {workLinks.map((link) => (
               <a
                 href={link.href}
-                class="text-xl sm:text-2xl font-normal text-white hover:text-[#de3000] transition-colors py-1 block"
+                class="text-lg sm:text-xl font-normal text-white hover:text-[#de3000] transition-colors py-1 block"
               >
                 {link.label}
               </a>
@@ -235,21 +239,21 @@ const resourceLinks = [
         </div>
 
         <!-- RESOURCES COLUMN -->
-        <!-- <div>
-          <div class="text-sm text-white/50 font-medium uppercase tracking-wider mb-5">
+        <div>
+          <div class="text-sm text-white/65 font-medium uppercase tracking-wider mb-5">
             Resources
           </div>
           <div class="flex flex-col gap-2">
             {resourceLinks.map((link) => (
               <a
                 href={link.href}
-                class="text-xl sm:text-2xl font-normal text-white hover:text-[#de3000] transition-colors py-1 block"
+                class="text-lg sm:text-xl font-normal text-white hover:text-[#de3000] transition-colors py-1 block"
               >
                 {link.label}
               </a>
             ))}
           </div>
-        </div> -->
+        </div>
       </div>
     </div>
 
@@ -316,10 +320,10 @@ const resourceLinks = [
             class="text-xs font-medium text-white/80 hover:text-white hover:bg-white/[0.06] rounded-xl px-3 py-2 transition-colors flex items-center justify-between"
           >
             <span>RSS Feed</span>
-            <span class="text-[10px] text-zinc-500 font-mono">XML</span>
+            <span class="text-[10px] text-zinc-400 font-mono">XML</span>
           </a>
           <a
-            href="https://www.upwork.com/freelancers/~0134460f9e15915d38"
+            href="https://www.upwork.com/freelancers/~013f75d3791e17fa5d"
             target="_blank"
             rel="noopener noreferrer"
             class="text-xs font-medium text-white/80 hover:text-white hover:bg-white/[0.06] rounded-xl px-3 py-2 transition-colors flex items-center justify-between"
@@ -334,7 +338,7 @@ const resourceLinks = [
             class="text-xs font-medium text-white/80 hover:text-white hover:bg-white/[0.06] rounded-xl px-3 py-2 transition-colors flex items-center justify-between"
           >
             <span>GitHub</span>
-            <span class="text-[10px] text-zinc-500 font-mono">Code</span>
+            <span class="text-[10px] text-zinc-400 font-mono">Code</span>
           </a>
           <a
             href="/#contact"

@@ -3,17 +3,53 @@
 import Layout from "../../layouts/Layout.astro";
 import { caseStudies } from "../../data/caseStudies";
 import { getSiteUrl } from "../../lib/site";
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from "../../lib/seo";
 
 const siteUrl = getSiteUrl(Astro.site);
 const canonical = `${siteUrl}/work`;
+const title = "Frontend & Full-Stack Case Studies | Omprakash Tanwar";
+const description =
+  "Architectural case studies in Astro, Next.js, React, and custom eCommerce — built for US, UK, and European clients with 98–100 Lighthouse performance.";
 ---
 
 <Layout
-  title="Case Studies & Engineering Work | Omprakash Tanwar"
-  description="Deep-dive architectural case studies: Astro v5, Next.js App Router, real-time WebSockets, and custom multi-vendor marketplaces built for UK, European, and US clients."
+  title={title}
+  description={description}
   canonical={canonical}
+  tags={[
+    "Astro Case Studies",
+    "Next.js Case Studies",
+    "Custom E-Commerce Case Study",
+    "React Performance Case Study",
+  ]}
+  jsonLd={[
+    buildCollectionPageSchema({
+      siteUrl,
+      url: canonical,
+      name: title,
+      description,
+      itemUrls: caseStudies.map((study) => `${siteUrl}/work/${study.slug}`),
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", url: `${siteUrl}/` },
+      { name: "Work", url: canonical },
+    ]),
+  ]}
 >
   <div class="pt-32 sm:pt-40 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <ol class="flex items-center gap-2 text-xs font-mono text-zinc-400">
+        <li>
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+        </li>
+        <li class="text-zinc-500" aria-hidden="true">/</li>
+        <li class="text-emerald-400 font-medium">Work</li>
+      </ol>
+    </nav>
+
     <div class="mb-14">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400 mb-3">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -34,7 +70,7 @@ const canonical = `${siteUrl}/work`;
             <div>
               <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.06] text-xs font-mono">
                 <span class="text-emerald-400">{study.category}</span>
-                <span class="text-zinc-500">{study.timeline}</span>
+                <span class="text-zinc-400">{study.timeline}</span>
               </div>
               <h2 class="text-2xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">
                 {study.title}

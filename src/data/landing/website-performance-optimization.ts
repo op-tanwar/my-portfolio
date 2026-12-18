@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const websitePerformanceOptimization: ServiceLandingConfig = {
   slug: "website-performance-optimization",
   keyword: "Website Performance Optimization Service",
-  title: "Website Performance Optimization Service | Core Web Vitals | Omprakash Tanwar",
+  title: "Website Performance Optimization | Omprakash Tanwar",
   description:
-    "Website performance optimization service for Core Web Vitals, Lighthouse, and conversion-critical pages. Audits and fixes for React, Next.js, and Astro sites used by businesses in the US, UK, and Europe.",
+    "Website performance optimization for Core Web Vitals, 98–100 Lighthouse scores & faster conversions. React, Next.js & Astro audits for US, UK & EU sites.",
   tags: [
     "Website Performance Optimization Service",
     "Core Web Vitals Optimization",
@@ -152,12 +152,13 @@ export const websitePerformanceOptimization: ServiceLandingConfig = {
       metric: "Perf 100",
     },
     {
-      title: "YummyGummies",
-      type: "Ecommerce Frontend",
-      desc: "SSR/ISR ecommerce architecture aimed at sub-1s LCP across routes — performance treated as a store requirement.",
-      tags: ["Next.js", "LCP", "Stripe"],
+      title: "Urban Nursery",
+      type: "Next.js Marketplace",
+      desc: "Next.js 15 streaming Server Components and Redis caching delivering sub-0.8s LCP and 99/100 Lighthouse performance across commerce routes.",
+      tags: ["Next.js", "LCP <0.8s", "Redis"],
       accent: "#00fff7",
-      metric: "LCP <1s",
+      href: "/work/urban-nursery",
+      metric: "99/100 Perf",
     },
   ],
   faqs: [

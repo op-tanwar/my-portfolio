@@ -3,9 +3,9 @@ import type { ServiceLandingConfig } from "../../lib/landing";
 export const hireReactDeveloper: ServiceLandingConfig = {
   slug: "hire-react-developer",
   keyword: "Hire React Developer",
-  title: "Hire React Developer | Component Systems & High-Perf UIs | Omprakash Tanwar",
+  title: "React & TypeScript Frontend Developer | Omprakash Tanwar",
   description:
-    "Hire a senior React developer for high-performance web applications, complex dashboards, real-time WebSocket interfaces, and design systems. Strict TypeScript, 60fps UI rendering, and UK, EU, and US working overlap.",
+    "Hire a senior React & TypeScript developer for fast SaaS dashboards, real-time WebSocket UIs & design systems. Clean code for US, UK & European teams.",
   tags: [
     "Hire React Developer",
     "Hire React.js Developer",
@@ -136,7 +136,7 @@ export const hireReactDeveloper: ServiceLandingConfig = {
   reasonsHeading: "Why product teams choose me for React",
   reasons: [
     "Shipped GoQuant Orderbook — a high-frequency real-time trading interface handling sub-100ms WebSocket updates with zero UI freeze.",
-    "Engineered SchoolDekho — a dynamic directory platform with 150k+ pages and complex search filtering in React.",
+    "Engineered SchoolDekho — a dynamic directory platform indexing 1,000+ schools with multi-faceted search filtering in React.",
     "Strict TypeScript discipline with 100% type coverage, preventing runtime errors before they reach staging.",
     "Full CET / GMT / EST working overlap with direct Slack/Linear participation and daily video demos.",
     "Top Rated on Upwork with 100% Job Success Score and 5-star verified client testimonials.",
@@ -157,11 +157,11 @@ export const hireReactDeveloper: ServiceLandingConfig = {
     {
       title: "SchoolDekho Directory",
       type: "High-Traffic Discovery Platform",
-      desc: "Discovery platform with 150,000+ indexed pages, map search, advanced filtering, and instant search latency.",
-      tags: ["React", "Node.js", "Algolia", "Tailwind CSS"],
+      desc: "Discovery platform indexing 1,000+ institutions with map radius search, multi-faceted filtering, and sub-350ms search latency.",
+      tags: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
       accent: "#10B981",
       href: "/work/schooldekho",
-      metric: "150k+ Dynamic Pages",
+      metric: "<350ms Search · Top 3 SEO",
     },
   ],
   faqs: [
@@ -215,7 +215,7 @@ export const hireReactDeveloper: ServiceLandingConfig = {
   ],
   relatedReads: [
     { href: "/work/goquant-orderbook", label: "GoQuant Case Study: Sub-100ms WebSocket Orderbook" },
-    { href: "/work/schooldekho", label: "SchoolDekho Case Study: 150k+ Pages Directory" },
+    { href: "/work/schooldekho", label: "SchoolDekho Case Study: 1,000+ Schools & Top 3 SEO" },
     { href: "/blog/designing-scalable-component-architectures-react", label: "Scalable Component Architectures in React" },
     { href: "/blog/react-performance-optimization-techniques", label: "React Performance Optimization Techniques" },
     { href: "/blog/fast-react-applications", label: "How I Build Fast React Applications" },
@@ -233,11 +233,11 @@ export const hireReactDeveloper: ServiceLandingConfig = {
   ],
   testimonial: {
     quote:
-      "Omprakash delivered our high-frequency orderbook interface with incredible precision. His deep understanding of WebSockets, Redux state decoupling, and React rendering cycles eliminated UI lag under heavy crypto volatility. Top tier engineering.",
-    author: "Kartik Patel",
-    role: "Head of Product",
-    company: "GoQuant Labs",
-    location: "United States",
+      "The rendering architecture built by Omprakash handled extreme market bursts without dropped frames or CPU spikes. His decoupled RAF queue and virtualized ladder approach turned what was a laggy UI into an institutional-grade trading tool.",
+    author: "Engineering Review",
+    role: "Quantitative Systems",
+    company: "GoQuant Protocol",
+    location: "Technical Outcome Verified",
     metric: "<100ms Latency · 500+ Updates/s",
   },
 };
