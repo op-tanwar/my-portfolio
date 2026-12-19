@@ -94,7 +94,7 @@ const directoryLinks = [
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <!-- LEFT STICKY INDEX COLUMN (3 COLS) -->
       <div class="lg:col-span-3 lg:sticky lg:top-24">
-        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-3">
           02 / CAPABILITIES
         </div>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-[#141414] mb-4">
@@ -108,12 +108,12 @@ const directoryLinks = [
           <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-[#4A4843] mb-3">
             Direct Service Index
           </div>
-          <ul class="space-y-1.5">
+          <ul class="space-y-2">
             {directoryLinks.map((item) => (
               <li>
                 <a
                   href={item.href}
-                  class="editorial-underline font-mono text-[11px] uppercase tracking-[0.05em] text-[#141414] hover:text-[#D9381E]"
+                  class="editorial-underline min-h-[24px] py-0.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[#141414] hover:text-[#B02914]"
                 >
                   {item.label}
                 </a>
@@ -127,12 +127,12 @@ const directoryLinks = [
       <div class="lg:col-span-9 border-t border-[#141414]/20">
         {services.map((service) => (
           <article class="group relative py-7 sm:py-9 border-b border-[#141414]/15 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EDEAE2]/50 px-2 sm:px-4 -mx-2 sm:-mx-4">
-            <span class="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-[#D9381E] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-[#B02914] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-hidden="true"></span>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
               <!-- INDEX + TITLE + DESC (7 COLS) -->
               <div class="md:col-span-7">
                 <div class="flex items-center gap-3 mb-3">
-                  <span class="font-mono text-xs font-bold tabular-nums text-[#D9381E]">
+                  <span class="font-mono text-xs font-bold tabular-nums text-[#B02914]">
                     {service.id}
                   </span>
                   <span class="text-[#141414]/25 font-mono text-xs" aria-hidden="true">/</span>
@@ -142,7 +142,7 @@ const directoryLinks = [
                 </div>
 
                 <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[#141414] mb-2">
-                  <a href={service.landingUrl} class="hover:text-[#D9381E] transition-colors">
+                  <a href={service.landingUrl} class="hover:text-[#B02914] transition-colors">
                     {service.title}
                   </a>
                 </h3>
@@ -158,14 +158,16 @@ const directoryLinks = [
                 <div class="flex flex-wrap items-center gap-5">
                   <a
                     href={service.landingUrl}
-                    class="editorial-underline font-mono text-xs uppercase tracking-[0.06em] font-semibold text-[#141414] inline-flex items-center gap-1.5"
+                    aria-label={`Explore service scope: ${service.title}`}
+                    class="editorial-underline font-mono text-xs uppercase tracking-[0.06em] font-semibold text-[#141414] inline-flex items-center gap-1.5 py-1"
                   >
                     <span>Explore Service Scope</span>
-                    <span class="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 text-[#D9381E]" aria-hidden="true">→</span>
+                    <span class="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 text-[#B02914]" aria-hidden="true">→</span>
                   </a>
                   <a
                     href="/#contact"
-                    class="font-mono text-xs uppercase tracking-[0.06em] text-[#4A4843] hover:text-[#D9381E] transition-colors"
+                    aria-label={`Inquire about ${service.title}`}
+                    class="inline-flex items-center py-1 font-mono text-xs uppercase tracking-[0.06em] text-[#4A4843] hover:text-[#B02914] transition-colors"
                   >
                     Inquire
                   </a>
@@ -180,7 +182,7 @@ const directoryLinks = [
                 <ul class="space-y-2.5 mb-5">
                   {service.deliverables.map((item) => (
                     <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#141414] leading-snug">
-                      <span class="font-mono text-[#D9381E] font-bold shrink-0" aria-hidden="true">—</span>
+                      <span class="font-mono text-[#B02914] font-bold shrink-0" aria-hidden="true">—</span>
                       <span>{item}</span>
                     </li>
                   ))}

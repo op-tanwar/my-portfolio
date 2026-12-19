@@ -1,0 +1,54 @@
+# Omprakash Tanwar
+
+> Senior Frontend & Full-Stack Engineer based in Indore, India — Top Rated on Upwork with a 100% Job Success Score, shipping sub-second Astro, Next.js, React, and custom e-commerce platforms for US, UK, and European teams.
+
+## Overview
+
+- **Role:** Independent Principal Frontend & Full-Stack Engineer
+- **Location:** Indore, India (Full CET / GMT / EST working overlap)
+- **Availability:** 40 hrs/week dedicated sprint or fixed-milestone capacity
+- **Reputation:** Top Rated on Upwork · 100% Job Success Score (JSS) · 5.0★ verified client reviews
+- **Performance Target:** 98–100 Lighthouse, <0.8s LCP, 0.000 CLS, WCAG 2.1 AA compliant
+- **Canonical Site:** https://optanwar.vercel.app/
+- **Direct Inquiry:** https://optanwar.vercel.app/#contact
+- **Email:** optanwar10@gmail.com
+
+## Core Technical Stack
+
+- **Frameworks & UI:** Astro v5, Next.js App Router (Next.js 15), React 19, TypeScript, Tailwind CSS v4
+- **CMS & Content:** Sanity CMS (Sanity Studio v3, GROQ), Headless CMS & Technical/Programmatic SEO
+- **Backend & Data:** Node.js, Express, PostgreSQL, MongoDB (2dsphere geospatial indexing), Redis
+- **Payments & Real-Time:** Stripe Connect, Razorpay webhooks, WebSockets, Redux Toolkit, TanStack Query
+
+## Case Studies
+
+- [All Case Studies](https://optanwar.vercel.app/work): Complete engineering index across e-commerce, luxury editorial storefronts, high-frequency trading UIs, and programmatic SEO.
+- [Urban Nursery](https://optanwar.vercel.app/work/urban-nursery): Hyperlocal multi-vendor e-commerce marketplace built with Next.js 15 App Router, Node.js, MongoDB 2dsphere 12km geospatial search, Redis cart caching, and Razorpay split payouts (Live: https://urbannursery-neon.vercel.app).
+- [Boutee UK](https://optanwar.vercel.app/work/boutee): Bespoke UK luxury jewellery marketplace built with Astro v5, Sanity CMS, and Tailwind CSS v4 — 98–100 Lighthouse scores and 5.0★ Upwork review (Live: https://www.boutee.co.uk/).
+- [GoQuant Orderbook](https://optanwar.vercel.app/work/goquant-orderbook): Real-time high-frequency crypto trading orderbook built with React, WebSockets, Redux Toolkit, and HTML5 Canvas sustaining 500+ updates/sec at 60fps with sub-100ms latency.
+- [SchoolDekho](https://optanwar.vercel.app/work/schooldekho): Full-stack educational discovery and comparison platform built with React, Node.js, and MongoDB indexing 1,000+ institutions with sub-350ms search latency and programmatic SEO (Live: https://www.schooldekho.org/).
+
+## Key Services
+
+- [Hire Astro Developer](https://optanwar.vercel.app/hire-astro-developer): Zero-JS island marketing sites and Sanity CMS storefronts.
+- [Hire Next.js Developer](https://optanwar.vercel.app/hire-nextjs-developer): App Router SaaS applications and streaming server-rendered web apps.
+- [Hire React Developer](https://optanwar.vercel.app/hire-react-developer): Strict TypeScript component systems and real-time WebSocket UIs.
+- [Custom E-Commerce Developer](https://optanwar.vercel.app/custom-ecommerce-developer): Multi-vendor marketplaces, split checkout ledgers, and geospatial search.
+- [Hire Sanity Developer](https://optanwar.vercel.app/hire-sanity-developer): Sanity Studio v3 schemas, GROQ pipelines, and live editorial previews.
+- [Figma to Code Developer](https://optanwar.vercel.app/figma-to-code-developer): Pixel-faithful, token-driven Tailwind CSS implementations with WCAG AA compliance.
+- [WordPress to Astro Migration](https://optanwar.vercel.app/wordpress-to-astro-migration): SEO-safe migrations with 301 parity and 98–100 Core Web Vitals.
+- [Website Performance Optimization](https://optanwar.vercel.app/website-performance-optimization): Targeted LCP, INP, and CLS remediation.
+
+## Writing & Profiles
+
+- [Engineering Blog](https://optanwar.vercel.app/blog): Technical monographs on Astro, Next.js, Core Web Vitals, React architecture, and e-commerce engineering.
+- [RSS Feed](https://optanwar.vercel.app/rss.xml)
+- [Upwork](https://www.upwork.com/freelancers/~013f75d3791e17fa5d)
+- [GitHub](https://github.com/optanwar)
+- [LinkedIn](https://www.linkedin.com/in/optanwar/)
+- [X / Twitter](https://x.com/optanwardev)
+
+## Contact
+
+- **Project Inquiry Form:** https://optanwar.vercel.app/#contact
+- **Email:** mailto:optanwar10@gmail.com

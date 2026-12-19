@@ -81,12 +81,12 @@ const caseStudySchema = [
               <a href="/work" class="hover:text-[#141414] transition-colors">Work</a>
             </li>
             <li aria-hidden="true">/</li>
-            <li class="text-[#D9381E] font-semibold">{study.title}</li>
+            <li class="text-[#B02914] font-semibold">{study.title}</li>
           </ol>
         </nav>
 
         <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] mb-4">
-          <span class="text-[#D9381E] font-semibold">{study.category}</span>
+          <span class="text-[#B02914] font-semibold">{study.category}</span>
           <span aria-hidden="true">·</span>
           <span>{study.clientRegion}</span>
         </div>
@@ -106,7 +106,7 @@ const caseStudySchema = [
               href={study.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="px-6 py-3 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors inline-flex items-center gap-2"
+              class="px-6 py-3 bg-[#141414] text-[#F5F3EE] hover:bg-[#B02914] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors inline-flex items-center gap-2"
             >
               <span>Visit Live Platform</span>
               <span aria-hidden="true">↗</span>
@@ -141,7 +141,7 @@ const caseStudySchema = [
           </div>
           <div class="p-4 sm:p-5 border-b lg:border-r border-[#141414]/15 lg:border-b-0">
             <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-[#4A4843] mb-1">Status</div>
-            <div class="text-xs sm:text-sm font-semibold text-[#D9381E]">{study.clientStatus}</div>
+            <div class="text-xs sm:text-sm font-semibold text-[#B02914]">{study.clientStatus}</div>
           </div>
           <div class="p-4 sm:p-5 md:col-span-2 lg:col-span-1">
             <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-[#4A4843] mb-1">Outcome</div>
@@ -159,7 +159,7 @@ const caseStudySchema = [
                 <div class="font-mono text-2xl sm:text-3xl font-bold text-[#141414] tabular-nums">
                   {metric.value}
                 </div>
-                <div class="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-[#D9381E] mt-1">
+                <div class="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-[#B02914] mt-1">
                   {metric.label}
                 </div>
                 <div class="font-mono text-[11px] text-[#4A4843] mt-0.5">
@@ -178,7 +178,7 @@ const caseStudySchema = [
       <!-- ════════════ 2. OVERVIEW & DELIVERABLES ════════════ -->
       <section id="overview" class="py-12 border-b border-[#141414]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-3 lg:sticky lg:top-24">
-          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-2">
             01 / OVERVIEW
           </div>
           <h2 class="text-2xl font-bold tracking-tight text-[#141414]">
@@ -199,7 +199,7 @@ const caseStudySchema = [
               <ul class="divide-y divide-[#141414]/10 border-t border-b border-[#141414]/12">
                 {study.deliverables.map((item) => (
                   <li class="py-3 flex items-start gap-2.5 text-sm text-[#141414]">
-                    <span class="font-mono text-[#D9381E] font-bold shrink-0" aria-hidden="true">—</span>
+                    <span class="font-mono text-[#B02914] font-bold shrink-0" aria-hidden="true">—</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -225,7 +225,7 @@ const caseStudySchema = [
       <!-- ════════════ 3. CHALLENGES ════════════ -->
       <section id="challenges" class="py-12 border-b border-[#141414]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-3 lg:sticky lg:top-24">
-          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-2">
             02 / CONSTRAINTS
           </div>
           <h2 class="text-2xl font-bold tracking-tight text-[#141414]">
@@ -236,7 +236,7 @@ const caseStudySchema = [
         <div class="lg:col-span-9 border-t border-[#141414]/15 divide-y divide-[#141414]/15">
           {study.challenge.points.map((pt, idx) => (
             <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
-              <div class="sm:col-span-2 font-mono text-xs font-bold text-[#D9381E] tabular-nums">
+              <div class="sm:col-span-2 font-mono text-xs font-bold text-[#B02914] tabular-nums">
                 0{idx + 1} //
               </div>
               <div class="sm:col-span-10">
@@ -251,7 +251,7 @@ const caseStudySchema = [
       <!-- ════════════ 4. ARCHITECTURE ════════════ -->
       <section id="architecture" class="py-12 border-b border-[#141414]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-3 lg:sticky lg:top-24">
-          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-2">
             03 / ARCHITECTURE
           </div>
           <h2 class="text-2xl font-bold tracking-tight text-[#141414] mb-3">
@@ -281,7 +281,7 @@ const caseStudySchema = [
               <ul class="space-y-2">
                 {card.points.map((pt) => (
                   <li class="flex items-start gap-2 text-xs sm:text-sm text-[#4A4843]">
-                    <span class="font-mono text-[#D9381E] shrink-0" aria-hidden="true">→</span>
+                    <span class="font-mono text-[#B02914] shrink-0" aria-hidden="true">→</span>
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -294,7 +294,7 @@ const caseStudySchema = [
       <!-- ════════════ 5. FEATURES SHIPPED ════════════ -->
       <section id="capabilities" class="py-12 border-b border-[#141414]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-3 lg:sticky lg:top-24">
-          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-2">
             04 / CAPABILITIES
           </div>
           <h2 class="text-2xl font-bold tracking-tight text-[#141414]">
@@ -305,7 +305,7 @@ const caseStudySchema = [
         <div class="lg:col-span-9 border-t border-[#141414]/15 divide-y divide-[#141414]/12">
           {study.features.map((feat) => (
             <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-baseline">
-              <div class="sm:col-span-3 font-mono text-[10px] uppercase tracking-[0.06em] text-[#D9381E] font-semibold">
+              <div class="sm:col-span-3 font-mono text-[10px] uppercase tracking-[0.06em] text-[#B02914] font-semibold">
                 {feat.tag}
               </div>
               <div class="sm:col-span-4">
@@ -322,7 +322,7 @@ const caseStudySchema = [
       <!-- ════════════ 6. OUTCOMES & VERIFIED QUOTE ════════════ -->
       <section id="outcome" class="py-12 border-b border-[#141414]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-3 lg:sticky lg:top-24">
-          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+          <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-2">
             05 / OUTCOME
           </div>
           <h2 class="text-2xl font-bold tracking-tight text-[#141414]">
@@ -336,9 +336,9 @@ const caseStudySchema = [
           </p>
 
           {study.outcomes.quote && (
-            <div class="bg-[#EDEAE2] border-l-2 border-[#D9381E] p-6 sm:p-8">
+            <div class="bg-[#EDEAE2] border-l-2 border-[#B02914] p-6 sm:p-8">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#141414]/15 font-mono text-[11px] uppercase tracking-[0.06em]">
-                <span class="text-[#D9381E] font-semibold">★★★★★ {study.outcomes.quote.verified}</span>
+                <span class="text-[#B02914] font-semibold">★★★★★ {study.outcomes.quote.verified}</span>
                 <span class="text-[#4A4843]">{study.outcomes.quote.company}</span>
               </div>
               <blockquote class="font-serif italic text-xl sm:text-2xl text-[#141414] leading-snug mb-5">
@@ -356,7 +356,7 @@ const caseStudySchema = [
       {study.relatedServices && study.relatedServices.length > 0 && (
         <section id="services" class="py-12 border-b border-[#141414]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-3">
-            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-2">
               06 / RELATED SERVICES
             </div>
             <h2 class="text-2xl font-bold tracking-tight text-[#141414]">
@@ -373,7 +373,7 @@ const caseStudySchema = [
                   idx < 2 ? "md:border-r md:border-[#141414]/15" : "",
                 ]}
               >
-                <h3 class="text-sm font-bold text-[#141414] group-hover:text-[#D9381E] transition-colors mb-2">
+                <h3 class="text-sm font-bold text-[#141414] group-hover:text-[#B02914] transition-colors mb-2">
                   {service.label}
                 </h3>
                 <p class="text-xs text-[#4A4843] leading-relaxed mb-4">
@@ -396,7 +396,7 @@ const caseStudySchema = [
         >
           <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] group-hover:text-[#F5F3EE]/70 mb-2">
             <span>Next Case Study</span>
-            <span class="font-semibold text-[#D9381E] group-hover:text-[#F5F3EE]">
+            <span class="font-semibold text-[#B02914] group-hover:text-[#F5F3EE]">
               Read Monograph →
             </span>
           </div>
@@ -407,16 +407,16 @@ const caseStudySchema = [
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-4">
           <div>
-            <h3 class="text-xl font-bold text-[#141414] mb-1">
+            <h2 class="text-xl font-bold text-[#141414] mb-1">
               Have a similar engineering challenge?
-            </h3>
+            </h2>
             <p class="text-sm text-[#4A4843]">
               Available for projects with seamless US, UK &amp; European timezone overlap.
             </p>
           </div>
           <a
             href="/#contact"
-            class="px-7 py-3.5 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors shrink-0 text-center"
+            class="px-7 py-3.5 bg-[#141414] text-[#F5F3EE] hover:bg-[#B02914] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors shrink-0 text-center"
           >
             Start a Conversation →
           </a>

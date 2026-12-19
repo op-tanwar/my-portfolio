@@ -115,7 +115,7 @@ const workflowCards = [
     <!-- HEADER + SEGMENTED MONOSPACE SWITCHER -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-10 border-b border-[#141414]/20">
       <div class="max-w-2xl">
-        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-3">
           04 / STACK &amp; DELIVERY
         </div>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-[#141414] mb-3">
@@ -151,7 +151,7 @@ const workflowCards = [
     </div>
 
     <!-- TAB 1: TECH STACK LEDGER -->
-    <div id="grid-tech-stack" class="grid grid-cols-1 lg:grid-cols-3 border-b border-[#141414]/15">
+    <div id="grid-tech-stack" role="tabpanel" aria-labelledby="btn-tech-stack" class="grid grid-cols-1 lg:grid-cols-3 border-b border-[#141414]/15">
       {techStackCards.map((card, idx) => (
         <div
           class:list={[
@@ -161,7 +161,7 @@ const workflowCards = [
         >
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] mb-3">
-              <span class="text-[#D9381E] font-bold">{card.index} · {card.badge}</span>
+              <span class="text-[#B02914] font-bold">{card.index} · {card.badge}</span>
               <span>{card.metric}</span>
             </div>
 
@@ -202,7 +202,7 @@ const workflowCards = [
     </div>
 
     <!-- TAB 2: 4-STEP DELIVERY PROCESS LEDGER -->
-    <div id="grid-delivery-process" class="hidden grid grid-cols-1 lg:grid-cols-3 border-b border-[#141414]/15">
+    <div id="grid-delivery-process" role="tabpanel" aria-labelledby="btn-delivery-process" class="hidden grid grid-cols-1 lg:grid-cols-3 border-b border-[#141414]/15">
       {workflowCards.map((card, idx) => (
         <div
           class:list={[
@@ -212,7 +212,7 @@ const workflowCards = [
         >
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] mb-3">
-              <span class="text-[#D9381E] font-bold">{card.stepBadge}</span>
+              <span class="text-[#B02914] font-bold">{card.stepBadge}</span>
               <span>{card.subMetric}</span>
             </div>
 
@@ -223,7 +223,7 @@ const workflowCards = [
             <ul class="divide-y divide-[#141414]/10 border-t border-b border-[#141414]/12">
               {card.deliverables.map((item) => (
                 <li class="py-3 flex items-start gap-2.5 text-xs sm:text-sm text-[#141414]">
-                  <span class="font-mono text-[#D9381E] font-bold shrink-0" aria-hidden="true">—</span>
+                  <span class="font-mono text-[#B02914] font-bold shrink-0" aria-hidden="true">—</span>
                   <span>{item}</span>
                 </li>
               ))}

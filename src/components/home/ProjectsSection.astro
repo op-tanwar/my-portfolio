@@ -1,5 +1,5 @@
 ---
-import { caseStudies } from "../../data/caseStudies";
+import { caseStudies, getCaseStudyAriaLabel } from "../../data/caseStudies";
 
 const projects = caseStudies;
 ---
@@ -14,7 +14,7 @@ const projects = caseStudies;
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <!-- LEFT STICKY INDEX COLUMN (3 COLS) -->
       <div class="lg:col-span-3 lg:sticky lg:top-24">
-        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+        <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-3">
           01 / SELECTED WORK
         </div>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-[#141414] mb-4">
@@ -35,10 +35,10 @@ const projects = caseStudies;
       <div class="lg:col-span-9 border-t border-[#141414]/20">
         {projects.map((study, index) => (
           <article class="group relative py-7 sm:py-9 border-b border-[#141414]/15 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F5F3EE]/70 px-2 sm:px-4 -mx-2 sm:-mx-4">
-            <span class="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-[#D9381E] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-[#B02914] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-hidden="true"></span>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
               <!-- INDEX NUMBER -->
-              <div class="md:col-span-1 font-mono text-xs font-bold tabular-nums text-[#4A4843] group-hover:text-[#D9381E] group-hover:translate-x-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] pt-1">
+              <div class="md:col-span-1 font-mono text-xs font-bold tabular-nums text-[#4A4843] group-hover:text-[#B02914] group-hover:translate-x-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] pt-1">
                 0{index + 1}
               </div>
 
@@ -50,7 +50,7 @@ const projects = caseStudies;
                 <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#141414] mb-2">
                   <a
                     href={`/work/${study.slug}`}
-                    class="hover:text-[#D9381E] transition-colors"
+                    class="hover:text-[#B02914] transition-colors"
                   >
                     {study.title}
                   </a>
@@ -74,7 +74,7 @@ const projects = caseStudies;
                 <div class="grid grid-cols-2 gap-4">
                   {study.impactMetrics.slice(0, 2).map((metric) => (
                     <div>
-                      <div class="font-mono text-lg sm:text-xl font-bold tabular-nums text-[#141414] group-hover:text-[#D9381E] transition-colors">
+                      <div class="font-mono text-lg sm:text-xl font-bold tabular-nums text-[#141414] group-hover:text-[#B02914] transition-colors">
                         {metric.value}
                       </div>
                       <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-[#4A4843] mt-0.5">
@@ -87,17 +87,18 @@ const projects = caseStudies;
                 <div class="flex flex-wrap items-center gap-5 pt-2 border-t border-[#141414]/10">
                   <a
                     href={`/work/${study.slug}`}
-                    class="editorial-underline font-mono text-xs uppercase tracking-[0.06em] font-semibold text-[#141414] inline-flex items-center gap-1.5"
+                    aria-label={getCaseStudyAriaLabel(study)}
+                    class="editorial-underline font-mono text-xs uppercase tracking-[0.06em] font-semibold text-[#141414] inline-flex items-center gap-1.5 py-1"
                   >
                     <span>Case Study</span>
-                    <span class="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 text-[#D9381E]" aria-hidden="true">→</span>
+                    <span class="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 text-[#B02914]" aria-hidden="true">→</span>
                   </a>
                   {study.liveUrl && study.displayUrl !== "goquant-orderbook.internal" && (
                     <a
                       href={study.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="font-mono text-xs uppercase tracking-[0.06em] text-[#4A4843] hover:text-[#D9381E] transition-colors"
+                      class="inline-flex items-center py-1 font-mono text-xs uppercase tracking-[0.06em] text-[#4A4843] hover:text-[#B02914] transition-colors"
                     >
                       {study.displayUrl} ↗
                     </a>

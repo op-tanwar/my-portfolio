@@ -3,7 +3,7 @@
 
 <div
   id="reading-progress"
-  class="reading-progress fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left scale-x-0 pointer-events-none bg-[#D9381E]"
+  class="reading-progress fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left scale-x-0 pointer-events-none bg-[#B02914]"
   role="progressbar"
   aria-valuemin="0"
   aria-valuemax="100"
@@ -17,20 +17,28 @@
     const article = document.querySelector("[data-article-content]");
 
     if (bar && article) {
+      let rafId = 0;
       const update = () => {
+        rafId = 0;
         const rect = article.getBoundingClientRect();
         const articleTop = rect.top + window.scrollY;
         const articleHeight = rect.height;
+        const denom = articleHeight - window.innerHeight;
+        if (denom <= 0) return;
         const scrolled = window.scrollY - articleTop;
-        const progress = Math.min(100, Math.max(0, (scrolled / (articleHeight - window.innerHeight)) * 100));
+        const progress = Math.min(100, Math.max(0, (scrolled / denom) * 100));
 
         bar.style.transform = `scaleX(${progress / 100})`;
         bar.setAttribute("aria-valuenow", String(Math.round(progress)));
       };
 
-      update();
-      window.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update, { passive: true });
+      const scheduleUpdate = () => {
+        if (!rafId) rafId = requestAnimationFrame(update);
+      };
+
+      scheduleUpdate();
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate, { passive: true });
     }
   }
 

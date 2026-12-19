@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import ContactSection from "../home/ContactSection.astro";
 import { getSiteUrl } from "../../lib/site";
 import type { ServiceLandingConfig } from "../../lib/landing";
-import { caseStudies } from "../../data/caseStudies";
+import { caseStudies, getCaseStudyAriaLabel } from "../../data/caseStudies";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -115,14 +115,14 @@ const testimonial = config.testimonial || {
           <span aria-hidden="true">/</span>
           <a href="/#services" class="hover:text-[#141414] transition-colors">Services</a>
           <span aria-hidden="true">/</span>
-          <span class="text-[#D9381E] font-semibold">{config.keyword}</span>
+          <span class="text-[#B02914] font-semibold">{config.keyword}</span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <!-- LEFT HERO COPY (8 COLS) -->
           <div class="lg:col-span-8">
             <div class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#141414] mb-5">
-              <span class="w-2 h-2 rounded-full bg-[#D9381E]" aria-hidden="true"></span>
+              <span class="w-2 h-2 rounded-full bg-[#B02914]" aria-hidden="true"></span>
               <span>AVAILABLE · TOP RATED (100% JSS) · US / UK / EU OVERLAP</span>
             </div>
 
@@ -140,7 +140,7 @@ const testimonial = config.testimonial || {
             <ul class="space-y-2.5 mb-8 max-w-2xl border-t border-[#141414]/15 pt-5">
               {config.heroPoints.map((point) => (
                 <li class="flex items-start gap-3 text-sm text-[#141414]">
-                  <span class="font-mono text-[#D9381E] font-bold shrink-0" aria-hidden="true">—</span>
+                  <span class="font-mono text-[#B02914] font-bold shrink-0" aria-hidden="true">—</span>
                   <span class="leading-relaxed">{point}</span>
                 </li>
               ))}
@@ -149,7 +149,7 @@ const testimonial = config.testimonial || {
             <div class="flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
-                class="px-7 py-3.5 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors inline-flex items-center gap-2"
+                class="px-7 py-3.5 bg-[#141414] text-[#F5F3EE] hover:bg-[#B02914] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors inline-flex items-center gap-2"
               >
                 <span>{config.primaryCta}</span>
                 <span aria-hidden="true">→</span>
@@ -169,18 +169,16 @@ const testimonial = config.testimonial || {
             <div class="border-t-2 border-[#141414] bg-[#EDEAE2] p-6">
               <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#141414]/15 font-mono text-[11px] uppercase tracking-[0.06em]">
                 <span class="text-[#141414] font-semibold">ENGINEERING STANDARD</span>
-                <span class="text-[#D9381E]">EU / US / UK</span>
+                <span class="text-[#B02914]">EU / US / UK</span>
               </div>
 
               <dl class="divide-y divide-[#141414]/12 mb-5">
                 {benchmarkMetrics.map((m) => (
                   <div class="py-3 flex items-baseline justify-between gap-4">
-                    <div>
-                      <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#4A4843]">
-                        {m.label}
-                      </dt>
-                      <div class="text-[11px] text-[#4A4843] mt-0.5">{m.desc}</div>
-                    </div>
+                    <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#4A4843]">
+                      <span class="block">{m.label}</span>
+                      <span class="block font-sans normal-case tracking-normal text-[11px] text-[#4A4843] mt-0.5">{m.desc}</span>
+                    </dt>
                     <dd class="font-mono text-lg font-bold text-[#141414] tabular-nums shrink-0">
                       {m.value}
                     </dd>
@@ -204,7 +202,7 @@ const testimonial = config.testimonial || {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-3 lg:sticky lg:top-24">
-            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-3">
               01 / DELIVERABLES
             </div>
             <h2 class="text-3xl font-bold tracking-[-0.03em] leading-[1.04] text-[#141414] mb-4">
@@ -219,7 +217,7 @@ const testimonial = config.testimonial || {
           <div class="lg:col-span-9 border-t border-[#141414]/20 divide-y divide-[#141414]/15">
             {config.capabilities.map((cap) => (
               <article class="py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-                <div class="md:col-span-2 font-mono text-xs font-bold text-[#D9381E] tabular-nums">
+                <div class="md:col-span-2 font-mono text-xs font-bold text-[#B02914] tabular-nums">
                   PHASE {cap.id}
                 </div>
                 <div class="md:col-span-6">
@@ -236,7 +234,8 @@ const testimonial = config.testimonial || {
                   </div>
                   <a
                     href="#contact"
-                    class="editorial-underline font-mono text-xs uppercase tracking-[0.06em] font-semibold text-[#141414]"
+                    aria-label={`Inquire scope for ${cap.title}`}
+                    class="editorial-underline py-0.5 font-mono text-xs uppercase tracking-[0.06em] font-semibold text-[#141414]"
                   >
                     Inquire Scope →
                   </a>
@@ -254,7 +253,7 @@ const testimonial = config.testimonial || {
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div class="lg:col-span-3 lg:sticky lg:top-24">
-              <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+              <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-3">
                 02 / PROBLEM → ARCHITECTURE
               </div>
               <h2 class="text-3xl font-bold tracking-[-0.03em] leading-[1.1] text-[#141414] mb-4">
@@ -275,7 +274,7 @@ const testimonial = config.testimonial || {
                         idx % 2 === 0 ? "md:pr-8 md:border-r md:border-[#141414]/15" : "md:pl-8",
                       ]}
                     >
-                      <div class="font-mono text-[11px] font-bold text-[#D9381E] mb-2 tabular-nums">
+                      <div class="font-mono text-[11px] font-bold text-[#B02914] mb-2 tabular-nums">
                         0{idx + 1} // BOTTLENECK SOLVED
                       </div>
                       <h3 class="text-base sm:text-lg font-bold text-[#141414] mb-2">
@@ -315,7 +314,7 @@ const testimonial = config.testimonial || {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-3 lg:sticky lg:top-24">
-            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-3">
               03 / VERIFIED PROOF
             </div>
             <h2 class="text-3xl font-bold tracking-[-0.03em] leading-[1.04] text-[#141414] mb-4">
@@ -330,7 +329,7 @@ const testimonial = config.testimonial || {
             <div class="border-t border-[#141414]/20 divide-y divide-[#141414]/15">
               {relevantCaseStudies.map((study, idx) => (
                 <article class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                  <div class="md:col-span-1 font-mono text-xs font-bold text-[#D9381E] tabular-nums">
+                  <div class="md:col-span-1 font-mono text-xs font-bold text-[#B02914] tabular-nums">
                     0{idx + 1}
                   </div>
                   <div class="md:col-span-6">
@@ -338,7 +337,7 @@ const testimonial = config.testimonial || {
                       {study.category} · {study.clientRegion}
                     </div>
                     <h3 class="text-2xl font-bold text-[#141414] mb-2">
-                      <a href={`/work/${study.slug}`} class="hover:text-[#D9381E] transition-colors">
+                      <a href={`/work/${study.slug}`} class="hover:text-[#B02914] transition-colors">
                         {study.title}
                       </a>
                     </h3>
@@ -363,7 +362,8 @@ const testimonial = config.testimonial || {
                     <div class="flex items-center justify-between pt-3 border-t border-[#141414]/10">
                       <a
                         href={`/work/${study.slug}`}
-                        class="editorial-underline font-mono text-xs uppercase tracking-[0.06em] font-semibold text-[#141414]"
+                        aria-label={getCaseStudyAriaLabel(study)}
+                        class="editorial-underline py-1 font-mono text-xs uppercase tracking-[0.06em] font-semibold text-[#141414]"
                       >
                         Read Case Study →
                       </a>
@@ -372,7 +372,7 @@ const testimonial = config.testimonial || {
                           href={study.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="font-mono text-[11px] text-[#4A4843] hover:text-[#D9381E]"
+                          class="py-1 font-mono text-[11px] text-[#4A4843] hover:text-[#B02914]"
                         >
                           {study.displayUrl} ↗
                         </a>
@@ -397,7 +397,7 @@ const testimonial = config.testimonial || {
                       <div class="text-xs text-[#4A4843] mt-0.5">{item.desc}</div>
                     </div>
                     {item.metric && (
-                      <span class="font-mono text-[11px] font-bold text-[#D9381E] shrink-0 tabular-nums">
+                      <span class="font-mono text-[11px] font-bold text-[#B02914] shrink-0 tabular-nums">
                         {item.metric}
                       </span>
                     )}
@@ -416,7 +416,7 @@ const testimonial = config.testimonial || {
         {config.process?.length > 0 && (
           <div>
             <div class="max-w-3xl mb-10">
-              <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+              <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-3">
                 04 / EXECUTION WORKFLOW
               </div>
               <h2 class="text-3xl font-bold tracking-[-0.03em] text-[#141414] mb-3">
@@ -436,7 +436,7 @@ const testimonial = config.testimonial || {
                   ]}
                 >
                   <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] mb-3">
-                    <span class="text-[#D9381E] font-bold tabular-nums">STEP {step.num}</span>
+                    <span class="text-[#B02914] font-bold tabular-nums">STEP {step.num}</span>
                     <span class="text-[#4A4843]">{step.label}</span>
                   </div>
                   <h3 class="text-base font-bold text-[#141414] mb-2">{step.title}</h3>
@@ -450,7 +450,7 @@ const testimonial = config.testimonial || {
         <!-- COMPARISON TABLE -->
         <div>
           <div class="max-w-3xl mb-8">
-            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-2">
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-2">
               05 / COMPARISON MATRIX
             </div>
             <h2 class="text-3xl font-bold tracking-[-0.03em] text-[#141414]">
@@ -463,7 +463,7 @@ const testimonial = config.testimonial || {
               <thead>
                 <tr class="border-b border-[#141414]/20 bg-[#EDEAE2]">
                   <th class="py-4 px-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] w-1/4">Criteria</th>
-                  <th class="py-4 px-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] w-1/3">
+                  <th class="py-4 px-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] w-1/3">
                     Omprakash Tanwar
                   </th>
                   <th class="py-4 px-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] w-1/5">Typical Freelancers</th>
@@ -514,9 +514,9 @@ const testimonial = config.testimonial || {
     <section class="bg-[#EDEAE2] py-14 sm:py-20 lg:py-24 border-b border-[#141414]/15">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         <!-- CLIENT PRESS QUOTE -->
-        <div class="border-l-2 border-[#D9381E] bg-[#F5F3EE] p-8 sm:p-10">
+        <div class="border-l-2 border-[#B02914] bg-[#F5F3EE] p-8 sm:p-10">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-[#141414]/15 font-mono text-[11px] uppercase tracking-[0.06em]">
-            <span class="text-[#D9381E] font-bold">5.0 / 5.0 UPWORK VERIFIED</span>
+            <span class="text-[#B02914] font-bold">5.0 / 5.0 UPWORK VERIFIED</span>
             <span class="text-[#4A4843]">{testimonial.metric || "Verified Client Contract"}</span>
           </div>
           <blockquote class="font-serif italic text-2xl sm:text-3xl text-[#141414] leading-snug mb-6 max-w-4xl">
@@ -530,7 +530,7 @@ const testimonial = config.testimonial || {
         <!-- FAQ ACCORDION -->
         <div id="faq" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-4">
-            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] mb-3">
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] mb-3">
               06 / TECHNICAL FAQ
             </div>
             <h2 class="text-3xl font-bold tracking-[-0.03em] text-[#141414] mb-3">
@@ -545,10 +545,10 @@ const testimonial = config.testimonial || {
             {config.faqs.map((faq, idx) => (
               <details class="landing-faq group border-b border-[#141414]/15" open={idx === 0}>
                 <summary class="cursor-pointer list-none flex items-start justify-between gap-4 py-5 text-left select-none">
-                  <h3 class="text-sm sm:text-base font-bold text-[#141414] group-hover:text-[#D9381E] transition-colors pr-4">
+                  <h3 class="text-sm sm:text-base font-bold text-[#141414] group-hover:text-[#B02914] transition-colors pr-4">
                     {faq.question}
                   </h3>
-                  <span class="font-mono text-sm font-bold text-[#141414] group-open:text-[#D9381E] group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">
+                  <span class="font-mono text-sm font-bold text-[#141414] group-open:text-[#B02914] group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">
                     +
                   </span>
                 </summary>
@@ -583,12 +583,12 @@ const testimonial = config.testimonial || {
                       class="py-4 flex items-center justify-between gap-4 group hover:bg-[#EDEAE2]/60 px-2 -mx-2 transition-colors"
                     >
                       <div>
-                        <div class="text-sm font-bold text-[#141414] group-hover:text-[#D9381E] transition-colors">
+                        <div class="text-sm font-bold text-[#141414] group-hover:text-[#B02914] transition-colors">
                           {link.label}
                         </div>
                         {link.desc && <div class="text-xs text-[#4A4843] mt-0.5">{link.desc}</div>}
                       </div>
-                      <span class="font-mono text-xs text-[#141414] group-hover:text-[#D9381E] shrink-0" aria-hidden="true">→</span>
+                      <span class="font-mono text-xs text-[#141414] group-hover:text-[#B02914] shrink-0" aria-hidden="true">→</span>
                     </a>
                   ))}
                 </div>
@@ -604,7 +604,7 @@ const testimonial = config.testimonial || {
                   {config.relatedReads.map((read) => (
                     <a
                       href={read.href}
-                      class="py-3.5 flex items-center justify-between gap-3 font-mono text-xs text-[#141414] hover:text-[#D9381E] transition-colors"
+                      class="py-3.5 flex items-center justify-between gap-3 font-mono text-xs text-[#141414] hover:text-[#B02914] transition-colors"
                     >
                       <span class="truncate">{read.label}</span>
                       <span class="text-[10px] uppercase tracking-[0.06em] text-[#4A4843] shrink-0">Read →</span>

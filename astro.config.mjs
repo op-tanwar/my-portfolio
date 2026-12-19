@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
@@ -9,6 +9,41 @@ export default defineConfig({
   build: {
     format: "file",
   },
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Space Grotesk",
+      cssVariable: "--font-astro-sans",
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["sans-serif"],
+      optimizedFallbacks: true,
+      display: "swap",
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Instrument Serif",
+      cssVariable: "--font-astro-serif",
+      weights: [400],
+      styles: ["normal", "italic"],
+      subsets: ["latin"],
+      fallbacks: ["serif"],
+      optimizedFallbacks: true,
+      display: "swap",
+    },
+    {
+      provider: fontProviders.google(),
+      name: "JetBrains Mono",
+      cssVariable: "--font-astro-mono",
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["monospace"],
+      optimizedFallbacks: true,
+      display: "swap",
+    },
+  ],
   integrations: [
     sitemap({
       // Paginated archives and 404 are noindex; keep sitemap focused on indexable URLs.

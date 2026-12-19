@@ -44,13 +44,13 @@ function isNavActive(link: (typeof links)[number]): boolean {
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 w-full bg-[#F5F3EE]/90 border-b border-[#141414]/15 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+  class="sticky top-0 z-50 w-full min-h-14 sm:min-h-16 bg-[#F5F3EE]/90 border-b border-[#141414]/15 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
     <!-- LEFT MONOGRAM -->
     <a
       href="/"
-      class="group inline-flex items-center shrink-0 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
+      class="group inline-flex items-center shrink-0 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B02914]"
       aria-label="OPT — Omprakash Tanwar"
     >
       <svg
@@ -69,9 +69,9 @@ function isNavActive(link: (typeof links)[number]): boolean {
           height="30.5"
           stroke="#141414"
           stroke-width="1.5"
-          class="transition-[stroke] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:stroke-[#D9381E]"
+          class="transition-[stroke] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:stroke-[#B02914]"
         />
-        <rect x="37" y="4" width="3" height="3" fill="#D9381E" />
+        <rect x="37" y="4" width="3" height="3" fill="#B02914" />
         <text
           x="22"
           y="16.5"
@@ -96,8 +96,8 @@ function isNavActive(link: (typeof links)[number]): boolean {
             title={link.title}
             aria-current={active ? "page" : undefined}
             class:list={[
-              "editorial-underline font-mono text-[11px] uppercase tracking-[0.06em] transition-colors py-1 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]",
-              active ? "text-[#D9381E] font-semibold" : "text-[#4A4843] hover:text-[#141414]",
+              "editorial-underline font-mono text-[11px] uppercase tracking-[0.06em] transition-colors py-1 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B02914]",
+              active ? "text-[#B02914] font-semibold" : "text-[#4A4843] hover:text-[#141414]",
             ]}
           >
             {link.name}
@@ -109,13 +109,13 @@ function isNavActive(link: (typeof links)[number]): boolean {
     <!-- RIGHT AVAILABILITY & INQUIRE -->
     <div class="flex items-center gap-4 shrink-0">
       <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#141414] tabular-nums">
-        <span class="w-2 h-2 rounded-full bg-[#D9381E]" aria-hidden="true"></span>
+        <span class="w-2 h-2 rounded-full bg-[#B02914]" aria-hidden="true"></span>
         <span>AVAILABLE</span>
       </div>
 
       <a
         href="/#contact"
-        class="hidden md:inline-flex items-center px-3.5 py-1.5 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-[11px] uppercase tracking-[0.06em] rounded-none transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
+        class="hidden md:inline-flex items-center px-3.5 py-1.5 bg-[#141414] text-[#F5F3EE] hover:bg-[#B02914] font-mono text-[11px] uppercase tracking-[0.06em] rounded-none transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B02914]"
       >
         Inquire →
       </a>
@@ -126,7 +126,7 @@ function isNavActive(link: (typeof links)[number]): boolean {
         type="button"
         aria-label="Toggle Navigation Menu"
         aria-expanded="false"
-        class="md:hidden flex items-center justify-center w-9 h-9 border border-[#141414]/25 bg-[#F5F3EE] text-[#141414] hover:border-[#141414] rounded-none transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
+        class="md:hidden flex items-center justify-center w-9 h-9 border border-[#141414]/25 bg-[#F5F3EE] text-[#141414] hover:border-[#141414] rounded-none transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B02914]"
       >
         <svg class="w-4 h-4 menu-open-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"></path>
@@ -144,7 +144,7 @@ function isNavActive(link: (typeof links)[number]): boolean {
     class="hidden md:hidden border-t border-[#141414]/15 bg-[#F5F3EE] px-4 py-5"
   >
     <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#141414] pb-3.5 mb-3.5 border-b border-[#141414]/15 tabular-nums">
-      <span class="w-2 h-2 rounded-full bg-[#D9381E]" aria-hidden="true"></span>
+      <span class="w-2 h-2 rounded-full bg-[#B02914]" aria-hidden="true"></span>
       <span>AVAILABLE</span>
     </div>
 
@@ -152,7 +152,7 @@ function isNavActive(link: (typeof links)[number]): boolean {
       {links.map((link, idx) => (
         <a
           href={link.href}
-          class="mobile-nav-link flex items-center justify-between py-3 font-mono text-xs uppercase tracking-[0.06em] text-[#141414] hover:text-[#D9381E] transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
+          class="mobile-nav-link flex items-center justify-between py-3 font-mono text-xs uppercase tracking-[0.06em] text-[#141414] hover:text-[#B02914] transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B02914]"
         >
           <span>{link.name}</span>
           <span class="text-[#4A4843] tabular-nums">0{idx + 1}</span>
@@ -163,7 +163,7 @@ function isNavActive(link: (typeof links)[number]): boolean {
     <div class="pt-4">
       <a
         href="/#contact"
-        class="mobile-nav-link flex items-center justify-center w-full py-3 bg-[#141414] text-[#F5F3EE] hover:bg-[#D9381E] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D9381E]"
+        class="mobile-nav-link flex items-center justify-center w-full py-3 bg-[#141414] text-[#F5F3EE] hover:bg-[#B02914] font-mono text-xs uppercase tracking-[0.06em] rounded-none transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B02914]"
       >
         Start a Project →
       </a>
@@ -180,17 +180,28 @@ function isNavActive(link: (typeof links)[number]): boolean {
     const closeIcon = menuBtn?.querySelector(".menu-close-icon");
     const mobileLinks = document.querySelectorAll(".mobile-nav-link");
 
+    let scrollRaf = 0;
+    let lastScrolled = false;
     const updateScrollState = () => {
+      scrollRaf = 0;
       if (!header) return;
       const scrolled = window.scrollY > 12;
+      if (scrolled === lastScrolled) return;
+      lastScrolled = scrolled;
       header.classList.toggle("bg-[#F5F3EE]/95", scrolled);
       header.classList.toggle("bg-[#F5F3EE]/90", !scrolled);
       header.classList.toggle("border-[#141414]/20", scrolled);
       header.classList.toggle("border-[#141414]/15", !scrolled);
     };
 
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    updateScrollState();
+    const onScroll = () => {
+      if (!scrollRaf) {
+        scrollRaf = requestAnimationFrame(updateScrollState);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    requestAnimationFrame(updateScrollState);
 
     if (!menuBtn || !mobileMenu) return;
 

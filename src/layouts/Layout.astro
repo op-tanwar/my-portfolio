@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { Font } from "astro:assets";
 
 import Navbar from "../components/common/Navbar.astro";
 import Footer from "../components/common/Footer.astro";
@@ -106,21 +107,10 @@ const structuredData =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Typography: Instrument Serif, Space Grotesk, Plus Jakarta Sans, JetBrains Mono (non-render-blocking) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <!-- Typography: Self-hosted & preloaded via Astro Fonts with metric-matched fallbacks -->
+    <Font cssVariable="--font-astro-sans" preload={[{ weight: 400 }, { weight: 600 }, { weight: 700 }]} />
+    <Font cssVariable="--font-astro-serif" preload={[{ weight: 400, style: "italic" }]} />
+    <Font cssVariable="--font-astro-mono" preload={[{ weight: 400 }, { weight: 600 }, { weight: 700 }]} />
 
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
@@ -229,11 +219,11 @@ const structuredData =
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #D9381E;
+    background: #B02914;
   }
 
   :focus-visible {
-    outline: 1px solid #D9381E;
+    outline: 1px solid #B02914;
     outline-offset: 2px;
   }
 

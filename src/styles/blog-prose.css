@@ -79,14 +79,14 @@
   color: #141414;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: #D9381E;
+  text-decoration-color: #B02914;
   text-decoration-thickness: 1.5px;
   font-weight: 600;
   transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .blog-prose a:hover {
-  color: #D9381E;
+  color: #B02914;
 }
 
 .blog-prose ul,
@@ -103,7 +103,7 @@
 }
 
 .blog-prose li::marker {
-  color: #D9381E;
+  color: #B02914;
   font-family: var(--font-mono);
   font-size: 0.85em;
 }
@@ -111,7 +111,7 @@
 .blog-prose blockquote {
   margin: 2.25rem 0;
   padding: 1.25rem 1.5rem;
-  border-left: 2px solid #D9381E;
+  border-left: 2px solid #B02914;
   background: #EDEAE2;
   color: #141414;
   font-family: var(--font-serif);
@@ -228,8 +228,8 @@
 
 .blog-prose pre .code-copy.copied {
   color: #F5F3EE;
-  border-color: #D9381E;
-  background: #D9381E;
+  border-color: #B02914;
+  background: #B02914;
 }
 
 .blog-prose pre code {

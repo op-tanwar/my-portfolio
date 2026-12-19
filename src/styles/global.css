@@ -5,15 +5,15 @@
    Swiss Editorial / Technical Architect Monograph — Design Tokens
    ========================================================================== */
 @theme {
-  --font-sans: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-astro-sans), "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-astro-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-astro-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-canvas: #F5F3EE;
   --color-surface: #EDEAE2;
   --color-ink: #141414;
   --color-graphite: #4A4843;
-  --color-vermilion: #D9381E;
+  --color-vermilion: #B02914;
 }
 
 *,
@@ -44,7 +44,7 @@ body {
 }
 
 ::selection {
-  background-color: #D9381E;
+  background-color: #B02914;
   color: #F5F3EE;
 }
 
@@ -96,7 +96,7 @@ blockquote {
   right: 0;
   bottom: -2px;
   height: 1px;
-  background-color: #D9381E;
+  background-color: #B02914;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);

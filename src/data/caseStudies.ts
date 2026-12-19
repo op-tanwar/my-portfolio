@@ -726,3 +726,15 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
 export function getAllCaseStudies(): CaseStudy[] {
   return caseStudies;
 }
+
+const CASE_STUDY_ARIA_LABELS: Record<string, string> = {
+  "urban-nursery": "Read Urban Nursery case study",
+  boutee: "Read Boutee UK case study",
+  "goquant-orderbook": "Read GoQuant Orderbook case study",
+  schooldekho: "Read SchoolDekho case study",
+};
+
+/** Returns a descriptive aria-label to disambiguate repeated case-study links. */
+export function getCaseStudyAriaLabel(study: Pick<CaseStudy, "slug" | "title">): string {
+  return CASE_STUDY_ARIA_LABELS[study.slug] ?? `Read ${study.title} case study`;
+}

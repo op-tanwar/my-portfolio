@@ -33,7 +33,7 @@ const searchIndex = posts.map((post) => ({
       id="blog-search-input"
       placeholder="Search articles: Astro, Next.js, CWV, commerce..."
       autocomplete="off"
-      class="w-full pl-10 pr-4 py-3 text-sm text-[#141414] placeholder-[#4A4843]/75 bg-[#EDEAE2] border border-[#141414]/25 focus:border-[#D9381E] rounded-none outline-none transition-colors font-mono text-xs"
+      class="w-full pl-10 pr-4 py-3 text-sm text-[#141414] placeholder-[#4A4843]/75 bg-[#EDEAE2] border border-[#141414]/25 focus:border-[#B02914] rounded-none outline-none transition-colors font-mono text-xs"
     />
   </div>
 
@@ -62,7 +62,7 @@ const searchIndex = posts.map((post) => ({
       .map(
         (item) => `
         <a href="/blog/${item.slug}" class="block p-4 transition-colors hover:bg-[#EDEAE2] no-underline" role="option">
-          <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-[#D9381E] font-semibold mb-1">${item.category}</div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-[#B02914] font-semibold mb-1">${item.category}</div>
           <p class="text-sm font-bold text-[#141414] mb-0.5">${item.title}</p>
           <p class="text-xs text-[#4A4843] line-clamp-1">${item.description}</p>
         </a>

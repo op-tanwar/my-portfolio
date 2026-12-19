@@ -28,13 +28,13 @@ const readTime = getPostReadingTime(post);
     </time>
 
     <!-- CATEGORY -->
-    <div class="md:col-span-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#D9381E] font-semibold">
+    <div class="md:col-span-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#B02914] font-semibold">
       {post.data.category}
     </div>
 
     <!-- TITLE & SUMMARY -->
     <div class="md:col-span-6">
-      <h3 class="text-lg sm:text-xl font-bold text-[#141414] tracking-[-0.02em] leading-snug group-hover:text-[#D9381E] transition-colors mb-1">
+      <h3 class="text-lg sm:text-xl font-bold text-[#141414] tracking-[-0.02em] leading-snug group-hover:text-[#B02914] transition-colors mb-1">
         {post.data.title}
       </h3>
       <p class="text-xs sm:text-sm text-[#4A4843] line-clamp-2 leading-relaxed">
@@ -45,7 +45,7 @@ const readTime = getPostReadingTime(post);
     <!-- READING TIME & ARROW -->
     <div class="md:col-span-2 flex items-center md:justify-end gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#4A4843] tabular-nums">
       <span>{readTime}</span>
-      <span class="text-[#141414] group-hover:text-[#D9381E] group-hover:translate-x-1 transition-all" aria-hidden="true">→</span>
+      <span class="text-[#141414] group-hover:text-[#B02914] group-hover:translate-x-1 transition-all" aria-hidden="true">→</span>
     </div>
   </a>
 ) : (
@@ -56,11 +56,11 @@ const readTime = getPostReadingTime(post);
   >
     <div>
       <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] mb-3">
-        <span class="text-[#D9381E] font-semibold">{post.data.category}</span>
+        <span class="text-[#B02914] font-semibold">{post.data.category}</span>
         <span class="text-[#4A4843] tabular-nums">{readTime}</span>
       </div>
 
-      <h3 class="text-lg font-bold text-[#141414] tracking-[-0.02em] leading-snug mb-2 group-hover:text-[#D9381E] transition-colors">
+      <h3 class="text-lg font-bold text-[#141414] tracking-[-0.02em] leading-snug mb-2 group-hover:text-[#B02914] transition-colors">
         {post.data.title}
       </h3>
 
@@ -73,7 +73,7 @@ const readTime = getPostReadingTime(post);
       <time datetime={post.data.publishDate.toISOString()} class="text-[#4A4843] tabular-nums">
         {formatDate(post.data.publishDate)}
       </time>
-      <span class="text-[#141414] font-semibold group-hover:text-[#D9381E] transition-colors">
+      <span class="text-[#141414] font-semibold group-hover:text-[#B02914] transition-colors">
         Read →
       </span>
     </div>
