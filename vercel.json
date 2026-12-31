@@ -4,11 +4,11 @@
   "rewrites": [
     {
       "source": "/urbannursery",
-      "destination": "https://urbannursery-neon.vercel.app/urbannursery"
+      "destination": "https://www.nearnursery.in/urbannursery"
     },
     {
       "source": "/urbannursery/:path*",
-      "destination": "https://urbannursery-neon.vercel.app/urbannursery/:path*"
+      "destination": "https://www.nearnursery.in/urbannursery/:path*"
     }
   ],
   "headers": [

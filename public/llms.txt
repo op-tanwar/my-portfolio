@@ -23,7 +23,7 @@
 ## Case Studies
 
 - [All Case Studies](https://optanwar.vercel.app/work): Complete engineering index across e-commerce, luxury editorial storefronts, high-frequency trading UIs, and programmatic SEO.
-- [Urban Nursery](https://optanwar.vercel.app/work/urban-nursery): Hyperlocal multi-vendor e-commerce marketplace built with Next.js 15 App Router, Node.js, MongoDB 2dsphere 12km geospatial search, Redis cart caching, and Razorpay split payouts (Live: https://urbannursery-neon.vercel.app).
+- [Urban Nursery](https://optanwar.vercel.app/work/urban-nursery): Hyperlocal multi-vendor e-commerce marketplace built with Next.js 15 App Router, Node.js, MongoDB 2dsphere 12km geospatial search, Redis cart caching, and Razorpay split payouts (Live: https://www.nearnursery.in/).
 - [Boutee UK](https://optanwar.vercel.app/work/boutee): Bespoke UK luxury jewellery marketplace built with Astro v5, Sanity CMS, and Tailwind CSS v4 — 98–100 Lighthouse scores and 5.0★ Upwork review (Live: https://www.boutee.co.uk/).
 - [GoQuant Orderbook](https://optanwar.vercel.app/work/goquant-orderbook): Real-time high-frequency crypto trading orderbook built with React, WebSockets, Redux Toolkit, and HTML5 Canvas sustaining 500+ updates/sec at 60fps with sub-100ms latency.
 - [SchoolDekho](https://optanwar.vercel.app/work/schooldekho): Full-stack educational discovery and comparison platform built with React, Node.js, and MongoDB indexing 1,000+ institutions with sub-350ms search latency and programmatic SEO (Live: https://www.schooldekho.org/).
